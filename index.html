@@ -10,78 +10,76 @@
 <link rel="apple-touch-icon" href="/assets/logos/app-icon-square.svg">
 <link rel="preload" href="/assets/fonts/oswald-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/upstage.css">
+<link rel="stylesheet" href="/assets/chrome.css">
 <style>
-  .page { max-width: 1040px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-         padding-bottom: var(--space-5); border-bottom: 1px solid var(--border); }
-  .top img { display: block; height: 44px; width: auto; }
-  .top .label { text-align: right; }
-  .hero { padding: var(--space-7) 0 var(--space-6); }
-  .hero .label { margin: 0 0 var(--space-3); }
-  h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 7vw, 60px);
-       line-height: 1.07; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 var(--space-4); text-wrap: balance; }
-  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 52ch; margin: 0; }
-  .apps { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
-  @media (min-width: 640px) { .apps { grid-template-columns: repeat(2, 1fr); } }
-  .us-card { min-height: 220px; }
-  .us-card__logo { height: 40px; width: auto; max-width: 100%; align-self: flex-start; margin-bottom: var(--space-4); }
-  footer { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--border);
-           display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); color: var(--text-muted); }
-  footer img { height: 28px; width: auto; display: block; opacity: .9; }
-  .us-card__foot .data-sm, footer .data-sm { color: var(--text-muted); }
-  @media (max-width: 520px) { .top img { height: 36px; } .hero { padding-top: var(--space-6); } }
+  html { scroll-behavior: smooth; }
+  .eyebrow { font: 500 12px/16px var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+  section { padding-top: 64px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
+  h1 { font-size: 60px; line-height: 64px; margin: 12px 0 16px; text-wrap: balance; }
+  h2 { font-size: 36px; line-height: 40px; margin: 8px 0 24px; }
+  .lead { margin: 0 0 24px; font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 46ch; }
+  .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 4px; background: var(--accent);
+             color: var(--on-accent); font: 500 12px/16px var(--font-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 32px; }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--border);
+           border-radius: 4px; color: var(--text); text-decoration: none; }
+  .card:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .card > span { display: block; }
+  .card > .card-art { display: flex; align-items: center; justify-content: center; aspect-ratio: 16/9; background: var(--bg); border-radius: 4px; padding: 24px; }
+  .card-art img { height: 72px; width: auto; max-width: 100%; }
+  .card-path { display: block; font: 500 12px/16px var(--font-mono); color: var(--text-muted); }
+  .card-title { display: block; font: 600 20px/24px var(--font-display); letter-spacing: .02em; text-transform: uppercase; margin: 4px 0; }
+  .card-body { display: block; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .card > .card-open { margin-top: auto; font: 500 12px/16px var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  @media (max-width: 520px) { h1 { font-size: 44px; line-height: 48px; } }
 </style>
 </head>
 <body>
-  <div class="page">
-    <header class="top">
-      <a href="/" aria-label="Upstage Systems home"><img src="/assets/logos/lockup-horizontal-on-dark.svg" alt="Upstage Systems" width="297" height="84"></a>
-      <span class="label">Applications</span>
-    </header>
-
-    <section class="hero">
-      <p class="label">Stage tools</p>
+<header class="uc-header"><div class="uc-wrap"><a class="uc-logo" href="https://upstage.systems/" aria-label="Upstage Systems home"><img src="/assets/logos/lockup-horizontal-on-dark.svg" alt="Upstage Systems" width="180" height="51"></a><nav class="uc-nav" aria-label="Main"><a href="https://upstage.systems/#recent">Recent</a><a href="https://upstage.systems/#earlier">Earlier</a><a href="https://apps.upstage.systems/" aria-current="page">Apps</a></nav></div></header>
+<main>
+  <section>
+    <div class="uc-wrap">
+      <div class="eyebrow">Design · Planning · Cueing</div>
       <h1>Tools for community theater</h1>
       <p class="lead">Design, planning and cueing tools that run in the browser, built for crews working in low light.</p>
-    </section>
-
-    <main class="apps">
-      <a class="us-card" href="/stage-designer/">
-        <img class="us-card__logo" src="/assets/logos/stage-designer-mark-on-dark.svg" alt="" width="48" height="40">
-        <h2 class="us-card__title">Stage Designer</h2>
-        <p class="us-card__body">Set &amp; lighting design tool for the Burgdorff Center for the Performing Arts.</p>
-        <div class="us-card__foot"><span class="data-sm">/stage-designer</span><span class="label us-card__open">Open &rarr;</span></div>
+      <a class="button" href="#apps">View the tools</a>
+    </div>
+  </section>
+  <section id="apps">
+    <div class="uc-wrap">
+      <div class="eyebrow">Stage tools</div>
+      <h2>Applications</h2>
+      <div class="grid">
+      <a class="card" href="/stage-designer/">
+        <span class="card-art"><img src="/assets/logos/stage-designer-mark-on-dark.svg" alt=""></span>
+        <span><span class="card-path">/stage-designer</span><span class="card-title">Stage Designer</span><span class="card-body">Set &amp; lighting design tool for the Burgdorff Center for the Performing Arts.</span></span>
+        <span class="card-open">Open &rarr;</span>
       </a>
-      <a class="us-card" href="/solari-board/">
-        <img class="us-card__logo" src="/assets/logos/mark-on-dark.svg" alt="" width="48" height="40">
-        <h2 class="us-card__title">Solari Board</h2>
-        <p class="us-card__body">Split-flap style display board.</p>
-        <div class="us-card__foot"><span class="data-sm">/solari-board</span><span class="label us-card__open">Open &rarr;</span></div>
+      <a class="card" href="/solari-board/">
+        <span class="card-art"><img src="/assets/logos/mark-on-dark.svg" alt=""></span>
+        <span><span class="card-path">/solari-board</span><span class="card-title">Solari Board</span><span class="card-body">Split-flap style display board.</span></span>
+        <span class="card-open">Open &rarr;</span>
       </a>
-      <a class="us-card" href="/cue-flash/">
-        <img class="us-card__logo" src="/assets/logos/cuecontrol-mark-on-dark.svg" alt="" width="48" height="40">
-        <h2 class="us-card__title">CueControl</h2>
-        <p class="us-card__body">Sends silent cues to a screen backstage or onstage — no more holding up cue cards.</p>
-        <div class="us-card__foot"><span class="data-sm">/cue-flash</span><span class="label us-card__open">Open &rarr;</span></div>
+      <a class="card" href="/cue-flash/">
+        <span class="card-art"><img src="/assets/logos/cuecontrol-mark-on-dark.svg" alt=""></span>
+        <span><span class="card-path">/cue-flash</span><span class="card-title">CueControl</span><span class="card-body">Sends silent cues to a screen backstage or onstage — no more holding up cue cards.</span></span>
+        <span class="card-open">Open &rarr;</span>
       </a>
-      <a class="us-card" href="/tern-amb-mixer/">
-        <img class="us-card__logo" src="/assets/logos/mark-on-dark.svg" alt="" width="48" height="40">
-        <h2 class="us-card__title">Tern Amb Mixer</h2>
-        <p class="us-card__body">Mixing generator for terminal ambient sounds.</p>
-        <div class="us-card__foot"><span class="data-sm">/tern-amb-mixer</span><span class="label us-card__open">Open &rarr;</span></div>
+      <a class="card" href="/tern-amb-mixer/">
+        <span class="card-art"><img src="/assets/logos/mark-on-dark.svg" alt=""></span>
+        <span><span class="card-path">/tern-amb-mixer</span><span class="card-title">Tern Amb Mixer</span><span class="card-body">Mixing generator for terminal ambient sounds.</span></span>
+        <span class="card-open">Open &rarr;</span>
       </a>
-      <a class="us-card" href="/techdesk/">
-        <img class="us-card__logo" src="/assets/logos/techdesk-mark-on-dark.svg" alt="" width="48" height="40">
-        <h2 class="us-card__title">Tech Desk</h2>
-        <p class="us-card__body">Production management for theater technical directors — schedule, rosters, props, audio plots and cues for each show.</p>
-        <div class="us-card__foot"><span class="data-sm">/techdesk</span><span class="label us-card__open">Open &rarr;</span></div>
+      <a class="card" href="/techdesk/">
+        <span class="card-art"><img src="/assets/logos/techdesk-mark-on-dark.svg" alt=""></span>
+        <span><span class="card-path">/techdesk</span><span class="card-title">Tech Desk</span><span class="card-body">Production management for theater technical directors — schedule, rosters, props, audio plots and cues for each show.</span></span>
+        <span class="card-open">Open &rarr;</span>
       </a>
-    </main>
-
-    <footer>
-      <span class="data-sm">apps.upstage.systems</span>
-      <img src="/assets/logos/mark-on-dark.svg" alt="" width="37" height="28">
-    </footer>
-  </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="uc-footer" id="contact"><div class="uc-wrap"><img src="/assets/logos/mark-on-dark.svg" alt=""><div class="uc-name">Douglas Reese</div></div></footer>
 </body>
 </html>
