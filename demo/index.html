@@ -110,7 +110,7 @@
   .log li .key { color: var(--text); }
   .log li.fresh { background: rgba(232,163,61,.08); }
   .log .none { color: var(--text-faint); display: block; padding: 6px 4px; }
-  .keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 12px; }
+  .keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 12px; max-width: 440px; }
   .key-btn { aspect-ratio: 1; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); font: 500 9px/11px var(--font-sans); color: var(--text-faint); padding: 3px; overflow: hidden; display: flex; align-items: flex-end; }
   .key-btn.hit { background: var(--accent); color: var(--on-accent); border-color: var(--accent); transition: none; }
   .key-btn.fade { transition: background 1.2s, color 1.2s, border-color 1.2s; }
@@ -241,7 +241,7 @@ const DATA = {"lines":["NOW BOARDING","A short airport revue, written for the Up
     else if (cmd === 'play') pr.playing = true;
     else if (cmd === 'stop') pr.playing = false;
     else if (cmd === 'next') {
-      const nxt = sections.find((el) => secTarget(el) > pr.y + 5);
+      const nxt = sections.find((el) => secTarget(el) > pr.y + 150); // a heading already near the reading line counts as the current section
       if (nxt) { pr.target = secTarget(nxt); if (reduce) { pr.y = pr.target; pr.target = null; } }
     }
     prRender();
