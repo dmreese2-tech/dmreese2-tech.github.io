@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Now Boarding demo, simulated · Upstage Systems</title>
+<meta name="description" content="A browser simulation of the Upstage Systems apps working together: press GO and watch a mock prompter, Cue Flash screen and Solari board follow one cue list.">
+<meta name="theme-color" content="#0B0E11">
+<link rel="canonical" href="https://apps.upstage.systems/demo/">
+<link rel="icon" type="image/svg+xml" href="/assets/logos/favicon.svg">
+<link rel="stylesheet" href="/assets/upstage.css">
+<link rel="stylesheet" href="/assets/chrome.css">
+<style>
+  .eyebrow { font: 500 12px/16px var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
+  h1 { font-size: 52px; line-height: 56px; margin: 12px 0 12px; text-wrap: balance; }
+  h2 { font-size: 16px; line-height: 20px; margin: 0; letter-spacing: .08em; }
+  p { max-width: 72ch; }
+  a { color: var(--accent); }
+  .lead { margin: 0 0 20px; font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 60ch; }
+  .muted { color: var(--text-muted); }
+  .sim-note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border: 1px solid var(--accent); border-radius: 4px; background: var(--surface); max-width: 860px; font-size: 15px; line-height: 22px; }
+  .sim-note b { flex: none; font: 600 12px/22px var(--font-display); letter-spacing: .12em; color: var(--on-accent); background: var(--accent); padding: 0 8px; border-radius: 2px; }
+  .sim-note p { margin: 0; }
+
+  .demo { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 24px; margin-top: 32px; align-items: start; }
+  @media (max-width: 980px) { .demo { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 16px; min-width: 0; }
+  .panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .panel-head img { width: 28px; height: 28px; }
+  .panel-head .chip { margin-left: auto; font: 500 11px/16px var(--font-mono); color: var(--text-muted); border: 1px solid var(--border-strong); border-radius: 2px; padding: 2px 6px; white-space: nowrap; }
+  .panel-foot { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--text-faint); }
+
+  /* CueControl console */
+  .console { position: sticky; top: 16px; }
+  @media (max-width: 980px) { .console { position: static; } }
+  .go-row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 12px; }
+  .btn { min-height: 48px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--border-strong); background: transparent; color: var(--text);
+         font: 500 12px/16px var(--font-display); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; border-color: var(--border); color: var(--text-muted); }
+  .btn.go { min-height: 72px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 28px; line-height: 32px; letter-spacing: .1em; }
+  .btn.go:hover { filter: brightness(1.08); color: var(--on-accent); }
+  .btn.go:disabled { background: var(--surface-hover); border-color: var(--border); color: var(--text-faint); filter: none; }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .standby { font-size: 14px; line-height: 20px; margin-bottom: 12px; min-height: 40px; }
+  .standby b { font: 600 12px/16px var(--font-display); letter-spacing: .12em; color: var(--signal); margin-right: 6px; }
+  .cues { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; }
+  .cues li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 7px 6px; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+  .cues li.child { padding-left: 22px; grid-template-columns: 40px 1fr; font-size: 13px; }
+  .cues li .lab { font: 500 12px/20px var(--font-mono); color: var(--text-faint); }
+  .cues li .sc { display: block; font: 500 11px/14px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
+  .cues li.done { color: var(--text-faint); }
+  .cues li.live { color: var(--text); background: rgba(232,163,61,.12); }
+  .cues li.live .lab { color: var(--accent); }
+  .cues li.next { box-shadow: inset 3px 0 0 var(--signal); color: var(--text); }
+  .cues li.next .lab { color: var(--signal); }
+  .crew { display: none; margin-top: 12px; padding: 12px; border: 1px solid var(--signal); border-radius: 4px; }
+  .crew.on { display: block; }
+  .crew b { display: block; font: 600 12px/16px var(--font-display); letter-spacing: .12em; color: var(--signal); }
+  .crew p { margin: 4px 0 10px; }
+  .sent { margin-top: 12px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; font: 400 13px/19px var(--font-mono); color: var(--text-muted); min-height: 40px; }
+  .sent strong { color: var(--text); font-weight: 500; }
+
+  .outputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .outputs .wide { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .outputs { grid-template-columns: 1fr; } }
+  .pulse { animation: pulse .9s ease-out; }
+  @keyframes pulse { 0% { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,163,61,.35); } 100% { border-color: var(--border); box-shadow: none; } }
+
+  /* Prompter */
+  .ipad { background: #000; border: 10px solid #1c1f24; border-radius: 18px; height: 300px; overflow: hidden; position: relative; }
+  .ipad::after { content: ""; position: absolute; left: 0; right: 0; top: 34%; height: 2px; background: rgba(232,163,61,.55); pointer-events: none; }
+  .script { padding: 100px 18px 260px; color: #fff; font: 600 22px/32px var(--font-sans); will-change: transform; }
+  .script p { margin: 0 0 10px; max-width: none; }
+  .script .sec { color: #E8A33D; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; margin-top: 18px; }
+  .script .dir { color: #8A94A3; font-style: italic; font-weight: 400; font-size: 18px; }
+
+  /* Cue Flash */
+  .flash { height: 300px; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px;
+           background: #0B0E11; color: #EDEFF2; border: 1px solid var(--border); transition: background .2s, color .2s; }
+  .flash.light { background: #EDEFF2; color: #0B0E11; }
+  .flash.urgent { background: #E5534B; color: #fff; border-color: #E5534B; }
+  .flash .msg { font: 600 44px/50px var(--font-display); text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .flash .msg.small { font-size: 26px; line-height: 32px; }
+  .flash .sub { margin-top: 10px; font: 500 13px/18px var(--font-mono); opacity: .7; }
+  .flash.blink .msg { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: .15; } }
+  .flash.warn .msg { color: #E8A33D; }
+  .flash.light.warn .msg { color: #A86A10; }
+  .flash.empty .msg { color: var(--text-faint); font-size: 20px; letter-spacing: .12em; }
+
+  /* Solari board */
+  .board-wrap { container-type: inline-size; }
+  .board { background: #0B0E11; border: 1px solid var(--border); border-radius: 4px; padding: 2cqw; --t: calc(96cqw / 44); }
+  .board-title { font: 600 calc(var(--t) * 1.1)/1.2 var(--font-display); letter-spacing: .14em; color: #F5F1E6; text-transform: uppercase; margin-bottom: calc(var(--t) * .5); }
+  .brow { display: flex; gap: calc(var(--t) * .6); margin-bottom: calc(var(--t) * .18); }
+  .bcell { display: flex; gap: calc(var(--t) * .06); }
+  .bhead .bcell { font: 500 calc(var(--t) * .5)/1 var(--font-display); letter-spacing: .12em; color: #8A94A3; padding-bottom: calc(var(--t) * .2); }
+  .tile { width: calc(var(--t) * .78); height: calc(var(--t) * 1.15); background: #1a1d21; border-radius: 2px; position: relative; display: flex; align-items: center; justify-content: center;
+          font: 600 calc(var(--t) * .8)/1 var(--font-mono); color: #F5F1E6; }
+  .tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.7); }
+  .tile.flip { animation: flip .07s linear; }
+  @keyframes flip { 50% { transform: scaleY(.2); } }
+
+  /* Companion */
+  .log { list-style: none; margin: 0; padding: 0; max-height: 236px; overflow-y: auto; font: 400 13px/19px var(--font-mono); }
+  .log li { display: grid; grid-template-columns: 64px 74px 1fr; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+  .log li.go { grid-template-columns: 1fr; color: var(--accent); font-family: var(--font-display); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+  .log li .key { color: var(--text); }
+  .log li.fresh { background: rgba(232,163,61,.08); }
+  .log .none { color: var(--text-faint); display: block; padding: 6px 4px; }
+  .keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 12px; }
+  .key-btn { aspect-ratio: 1; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); font: 500 9px/11px var(--font-sans); color: var(--text-faint); padding: 3px; overflow: hidden; display: flex; align-items: flex-end; }
+  .key-btn.hit { background: var(--accent); color: var(--on-accent); border-color: var(--accent); transition: none; }
+  .key-btn.fade { transition: background 1.2s, color 1.2s, border-color 1.2s; }
+  .key-btn.blank { visibility: hidden; }
+
+  .after { margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+  .after div { border-top: 2px solid var(--border); padding-top: 12px; }
+  .after strong { display: block; font: 600 16px/20px var(--font-display); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 4px; }
+  .after p { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 4px; background: transparent; border: 1px solid var(--border-strong);
+            color: var(--text); font: 500 12px/16px var(--font-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+  .button:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 520px) { h1 { font-size: 40px; line-height: 44px; } .flash .msg { font-size: 34px; line-height: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .tile.flip, .pulse, .flash.blink .msg { animation: none; } }
+</style>
+</head>
+<body>
+<header class="uc-header"><div class="uc-wrap"><a class="uc-logo" href="https://upstage.systems/" aria-label="Upstage Systems home"><img src="/assets/logos/lockup-horizontal-on-dark.svg" alt="Upstage Systems" width="180" height="51"></a><nav class="uc-nav" aria-label="Main"><a href="https://upstage.systems/#recent">Recent</a><a href="https://upstage.systems/#earlier">Earlier</a><a href="https://upstage.systems/contact.html#resume">Resume</a><a href="https://upstage.systems/contact.html">Contact</a><a href="https://apps.upstage.systems/" aria-current="page">Apps</a></nav></div></header>
+
+<main>
+  <div class="uc-wrap" style="padding-top:48px;padding-bottom:64px">
+    <p class="eyebrow">Demo · Now Boarding</p>
+    <h1>Press GO. Watch every screen follow.</h1>
+    <p class="lead">This is the Now Boarding demo show, played in your browser. Each GO in the cue list moves the prompter, the performer's Cue Flash screen and the Solari departure board, and shows the Companion buttons the booth would press.</p>
+    <div class="sim-note" role="note"><b>SIMULATION</b><p>This page imitates the apps to show how they connect. It does not run the real CueControl, Prompter, Cue Flash, Solari Board or Companion, and it sends nothing anywhere. The cues, messages and board come from the real demo show files.</p></div>
+
+    <div class="demo">
+      <section class="panel console" aria-labelledby="cc-h">
+        <div class="panel-head"><img src="/assets/logos/cuecontrol-mark-on-dark.svg" alt=""><h2 id="cc-h">CueControl</h2><span class="chip">stage manager</span></div>
+        <div class="go-row">
+          <button class="btn go" id="go" type="button">GO</button>
+          <button class="btn" id="back" type="button">Back</button>
+          <button class="btn" id="reset" type="button">Reset</button>
+        </div>
+        <div class="standby" id="standby" aria-live="polite"></div>
+        <ol class="cues" id="cues"></ol>
+        <div class="crew" id="crew" role="status"><b>Deck crew: do now</b><p id="crew-text"></p><button class="btn" id="crew-done" type="button">Done</button></div>
+        <div class="sent" id="sent" aria-live="polite">Press GO (or the space bar) to start the show.</div>
+      </section>
+
+      <div class="outputs">
+        <section class="panel" id="p-prompter" aria-labelledby="pr-h">
+          <div class="panel-head"><img src="/assets/logos/prompter-mark-on-dark.svg" alt=""><h2 id="pr-h">Prompter</h2><span class="chip" id="pr-state">at top · paused</span></div>
+          <div class="ipad"><div class="script" id="script"></div></div>
+          <p class="panel-foot">In the booth this is an iPad. Each scene heading is a prompter section, and CueControl sends top, play, next and stop.</p>
+        </section>
+
+        <section class="panel" id="p-flash" aria-labelledby="cf-h">
+          <div class="panel-head"><img src="/assets/logos/cueflash-mark-on-dark.svg" alt=""><h2 id="cf-h">Cue Flash</h2><span class="chip" id="cf-state">clear</span></div>
+          <div class="flash empty" id="flash" aria-live="polite"><div class="msg" id="flash-msg">STANDING BY</div><div class="sub" id="flash-sub"></div></div>
+          <p class="panel-foot">The screen the performer sees. CueControl sends a flash, a timer or a clear on its GO.</p>
+        </section>
+
+        <section class="panel wide" id="p-solari" aria-labelledby="sb-h">
+          <div class="panel-head"><img src="/assets/logos/solari-mark-on-dark.svg" alt=""><h2 id="sb-h">Solari Board</h2><span class="chip" id="sb-state">cue: Morning departures</span></div>
+          <div class="board-wrap"><div class="board" id="board" role="img" aria-label="Departure board"></div></div>
+          <p class="panel-foot">On the projector. In the booth, Companion presses the board's number keys to fire its cues. That link is planned and has not been tried yet.</p>
+        </section>
+
+        <section class="panel wide" id="p-companion" aria-labelledby="co-h">
+          <div class="panel-head"><h2 id="co-h">Companion</h2><span class="chip">page 1</span></div>
+          <div class="keys" id="keys" aria-hidden="true"></div>
+          <ul class="log" id="log"><li><span class="none">Button presses show up here. Row 0 is lights, 1 is QLab, 2 is vMix, 3 is the X32 and 4 is the Solari keys.</span></li></ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="after">
+      <div><strong>What is real</strong><p>The cue list, the prompter commands, the Cue Flash messages and the board's four looks are copied from the demo show files. CueControl and Cue Flash have run this show together on a test computer.</p></div>
+      <div><strong>What is pretend</strong><p>No lights, sound, video or mixer move. The prompter, Cue Flash screen and board here are drawings that follow the same rules as the apps.</p></div>
+      <div><strong>Run it for real</strong><p>The demo repo has the show files and the steps to run CueControl, Cue Flash and the prompter on a booth computer.</p></div>
+    </div>
+    <div class="ctas">
+      <a class="button" href="https://apps.upstage.systems/how-it-works/">How the apps work together</a>
+      <a class="button" href="https://github.com/dmreese2-tech/upstage-demo">Demo files on GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer class="uc-footer"><div class="uc-wrap"><img src="/assets/logos/mark-on-dark.svg" alt=""><div class="uc-name">Douglas Reese</div></div></footer>
+
+<script>
+const DATA = {"lines":["NOW BOARDING","A short airport revue, written for the Upstage Systems demo.","","Scene 1. The terminal at dawn.","(Preshow: terminal announcements and rolling cases. The departure board shows the morning flights.)","HOST: Good evening, travelers, and welcome to Gate 9.","HOST: Every flight tonight leaves on time. Probably.","Scene 2. Boarding.","(The board flips to BOARDING. The gate lights come up.)","AGENT: Now boarding all passengers with a song in their heart.","TRAVELER: Is that a group number?","AGENT: It is tonight.","Scene 3. The delay.","(Thunder outside the windows. The board flips to DELAYED.)","HOST: Folks, we have a small weather situation.","TRAVELER: How small?","HOST: About the size of the sky.","Scene 4. Final call.","(The storm clears. The board flips to FINAL CALL.)","AGENT: Final call for Gate 9. Last chance to sing.","(Company number. Blackout.)","END OF SHOW"],"departments":[{"id":"lx","prefix":"L"},{"id":"sx","prefix":"S"},{"id":"vx","prefix":"V"},{"id":"fly","prefix":"F"},{"id":"deck","prefix":"D"},{"id":"spot","prefix":"SP"}],"scenes":[{"id":"s1","number":"1","title":"The terminal at dawn"},{"id":"s2","number":"2","title":"Boarding"},{"id":"s3","number":"3","title":"The delay"},{"id":"s4","number":"4","title":"Final call"}],"cues":[{"id":"q1","dept":"lx","name":"House to half, preshow look","scene":"s1","parent":null,"manual":false,"notes":"","actions":[{"page":1,"row":0,"column":1,"delayMs":0,"label":"LX 1 Preshow"},{"page":1,"row":1,"column":1,"delayMs":0,"label":"QLab 1 Terminal ambience"}],"prompter":"top","cueflash":{"action":"flash","message":"STANDBY: TOP OF SHOW","mode":"dark","flash":false,"clearAfter":0}},{"id":"q2","dept":"vx","name":"Board: morning departures","scene":"","parent":"q1","manual":false,"notes":"","actions":[{"page":1,"row":4,"column":1,"delayMs":0,"label":"Solari key 1"}],"prompter":"","cueflash":null},{"id":"q3","dept":"lx","name":"Host special, mics live","scene":"","parent":null,"manual":false,"notes":"","actions":[{"page":1,"row":0,"column":2,"delayMs":0,"label":"LX 2 Host special"},{"page":1,"row":3,"column":1,"delayMs":0,"label":"X32 Mics live"}],"prompter":"play","cueflash":{"action":"flash","message":"YOU ARE ON: WELCOME","mode":"light","flash":false,"clearAfter":10}},{"id":"q4","dept":"lx","name":"Gate lights, boarding","scene":"s2","parent":null,"manual":false,"notes":"","actions":[{"page":1,"row":0,"column":3,"delayMs":0,"label":"LX 3 Gate lights"},{"page":1,"row":1,"column":2,"delayMs":0,"label":"QLab 2 Boarding chime"}],"prompter":"next","cueflash":{"action":"flash","message":"BOARDING SCENE","mode":"dark","flash":false,"clearAfter":10}},{"id":"q5","dept":"vx","name":"Board: boarding","scene":"","parent":"q4","manual":false,"notes":"","actions":[{"page":1,"row":4,"column":2,"delayMs":0,"label":"Solari key 2"}],"prompter":"","cueflash":null},{"id":"q6","dept":"sx","name":"Thunder and lightning","scene":"s3","parent":null,"manual":false,"notes":"","actions":[{"page":1,"row":1,"column":3,"delayMs":0,"label":"QLab 3 Thunder"},{"page":1,"row":0,"column":4,"delayMs":250,"label":"LX 4 Lightning"}],"prompter":"next","cueflash":{"action":"flash","message":"HOLD FOR THE THUNDER","mode":"urgent","flash":true,"clearAfter":8}},{"id":"q7","dept":"vx","name":"Board: delays, storm on screen","scene":"","parent":"q6","manual":false,"notes":"","actions":[{"page":1,"row":4,"column":3,"delayMs":0,"label":"Solari key 3"},{"page":1,"row":2,"column":1,"delayMs":0,"label":"vMix Storm window"}],"prompter":"","cueflash":null},{"id":"q8","dept":"deck","name":"Luggage cart off SR","scene":"","parent":null,"manual":true,"notes":"Two crew on the cart","actions":[],"prompter":"","cueflash":null},{"id":"q9","dept":"lx","name":"Storm clears, final call","scene":"s4","parent":null,"manual":false,"notes":"","actions":[{"page":1,"row":0,"column":5,"delayMs":0,"label":"LX 5 Final call"},{"page":1,"row":1,"column":4,"delayMs":0,"label":"QLab 4 Final call"},{"page":1,"row":2,"column":2,"delayMs":0,"label":"vMix Clear sky"}],"prompter":"next","cueflash":{"action":"timer","message":"Final number","mode":"dark","flash":false,"seconds":120}},{"id":"q10","dept":"vx","name":"Board: final call","scene":"","parent":"q9","manual":false,"notes":"","actions":[{"page":1,"row":4,"column":4,"delayMs":0,"label":"Solari key 4"}],"prompter":"","cueflash":null},{"id":"q11","dept":"lx","name":"Blackout","scene":"","parent":null,"manual":false,"notes":"","actions":[{"page":1,"row":0,"column":6,"delayMs":0,"label":"LX 6 Blackout"},{"page":1,"row":3,"column":2,"delayMs":1000,"label":"X32 Mics off"}],"prompter":"stop","cueflash":{"action":"clear"}}],"buttons":[{"page":1,"row":0,"column":1,"name":"LX 1 Preshow"},{"page":1,"row":0,"column":2,"name":"LX 2 Host special"},{"page":1,"row":0,"column":3,"name":"LX 3 Gate lights"},{"page":1,"row":0,"column":4,"name":"LX 4 Lightning"},{"page":1,"row":0,"column":5,"name":"LX 5 Final call"},{"page":1,"row":0,"column":6,"name":"LX 6 Blackout"},{"page":1,"row":1,"column":1,"name":"QLab 1 Terminal ambience"},{"page":1,"row":1,"column":2,"name":"QLab 2 Boarding chime"},{"page":1,"row":1,"column":3,"name":"QLab 3 Thunder"},{"page":1,"row":1,"column":4,"name":"QLab 4 Final call"},{"page":1,"row":2,"column":1,"name":"vMix Storm window"},{"page":1,"row":2,"column":2,"name":"vMix Clear sky"},{"page":1,"row":3,"column":1,"name":"X32 Mics live"},{"page":1,"row":3,"column":2,"name":"X32 Mics off"},{"page":1,"row":4,"column":1,"name":"Solari key 1"},{"page":1,"row":4,"column":2,"name":"Solari key 2"},{"page":1,"row":4,"column":3,"name":"Solari key 3"},{"page":1,"row":4,"column":4,"name":"Solari key 4"},{"page":1,"row":4,"column":0,"name":"Preshow reset"}],"onReset":[{"page":1,"row":4,"column":0,"delayMs":0,"label":"Preshow reset"}],"board":{"name":"Gate 9 Departures","labels":{"flight":"FLIGHT","dest":"DESTINATION","gate":"GATE","depart":"DEPART","status":"STATUS"},"rowCount":6,"cues":[{"name":"Morning departures","rows":[{"flight":"UA 409","dest":"CHICAGO","gate":"9","depart":"07:15","status":"ON TIME"},{"flight":"DL 212","dest":"ATLANTA","gate":"12","depart":"07:40","status":"ON TIME"},{"flight":"B6 883","dest":"BOSTON","gate":"4","depart":"08:05","status":"ON TIME"},{"flight":"AA 150","dest":"MIAMI","gate":"7","depart":"08:30","status":"ON TIME"},{"flight":"UA 771","dest":"SAN FRANCISCO","gate":"15","depart":"09:10","status":"ON TIME"},{"flight":"NK 520","dest":"ORLANDO","gate":"3","depart":"09:45","status":"ON TIME"}]},{"name":"Boarding","rows":[{"flight":"UA 409","dest":"CHICAGO","gate":"9","depart":"07:15","status":"BOARDING"},{"flight":"DL 212","dest":"ATLANTA","gate":"12","depart":"07:40","status":"ON TIME"},{"flight":"B6 883","dest":"BOSTON","gate":"4","depart":"08:05","status":"ON TIME"},{"flight":"AA 150","dest":"MIAMI","gate":"7","depart":"08:30","status":"ON TIME"},{"flight":"UA 771","dest":"SAN FRANCISCO","gate":"15","depart":"09:10","status":"ON TIME"},{"flight":"NK 520","dest":"ORLANDO","gate":"3","depart":"09:45","status":"ON TIME"}]},{"name":"Delays","rows":[{"flight":"UA 409","dest":"CHICAGO","gate":"9","depart":"07:15","status":"DELAYED"},{"flight":"DL 212","dest":"ATLANTA","gate":"12","depart":"07:40","status":"DELAYED"},{"flight":"B6 883","dest":"BOSTON","gate":"4","depart":"08:05","status":"ON TIME"},{"flight":"AA 150","dest":"MIAMI","gate":"7","depart":"08:30","status":"DELAYED"},{"flight":"UA 771","dest":"SAN FRANCISCO","gate":"15","depart":"09:10","status":"ON TIME"},{"flight":"NK 520","dest":"ORLANDO","gate":"3","depart":"09:45","status":"DELAYED"}]},{"name":"Final call","rows":[{"flight":"UA 409","dest":"CHICAGO","gate":"9","depart":"07:15","status":"LAST CALL"},{"flight":"DL 212","dest":"ATLANTA","gate":"12","depart":"07:40","status":"ON TIME"},{"flight":"B6 883","dest":"BOSTON","gate":"4","depart":"08:05","status":"ON TIME"},{"flight":"AA 150","dest":"MIAMI","gate":"7","depart":"08:30","status":"ON TIME"},{"flight":"UA 771","dest":"SAN FRANCISCO","gate":"15","depart":"09:10","status":"ON TIME"},{"flight":"NK 520","dest":"ORLANDO","gate":"3","depart":"09:45","status":"ON TIME"}]}]}};
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const deptPrefix = Object.fromEntries(DATA.departments.map((d) => [d.id, d.prefix]));
+  const sceneById = Object.fromEntries(DATA.scenes.map((s) => [s.id, s]));
+
+  // Labels the way CueControl numbers them: one count per department, in list order.
+  const counts = {};
+  DATA.cues.forEach((c) => { counts[c.dept] = (counts[c.dept] || 0) + 1; c.label = deptPrefix[c.dept] + counts[c.dept]; });
+  const tops = DATA.cues.filter((c) => !c.parent);
+  const childrenOf = (id) => DATA.cues.filter((c) => c.parent === id);
+
+  // ---------- Cue list ----------
+  const cueList = $('cues');
+  DATA.cues.forEach((c) => {
+    const li = document.createElement('li');
+    li.id = 'cue-' + c.id;
+    if (c.parent) li.className = 'child';
+    const sc = c.scene && sceneById[c.scene] ? '<span class="sc">Scene ' + sceneById[c.scene].number + ' · ' + sceneById[c.scene].title + '</span>' : '';
+    li.innerHTML = '<span class="lab">' + c.label + '</span><span>' + sc + escapeHtml(c.name) + (c.manual ? ' <em class="muted">(manual)</em>' : '') + '</span>';
+    cueList.appendChild(li);
+  });
+
+  // ---------- Prompter ----------
+  const scriptEl = $('script');
+  const sections = [];
+  DATA.lines.forEach((line, i) => {
+    const p = document.createElement('p');
+    p.textContent = line || '\u00a0';
+    if (/^Scene \d+\./.test(line)) { p.className = 'sec'; sections.push(p); }
+    else if (/^\(/.test(line)) p.className = 'dir';
+    scriptEl.appendChild(p);
+  });
+  const pr = { y: 0, playing: false, target: null };
+  const secTarget = (el) => Math.max(0, el.offsetTop - 95);
+  const secAt = (y) => sections.filter((el) => secTarget(el) <= y + 5).length;
+  function prRender() {
+    scriptEl.style.transform = 'translateY(' + (-pr.y) + 'px)';
+    const n = secAt(pr.target !== null ? pr.target : pr.y);
+    $('pr-state').textContent = (n ? 'scene ' + n : 'at top') + ' · ' + (pr.playing ? 'playing' : 'paused');
+  }
+  function prCommand(cmd) {
+    if (cmd === 'top') { pr.y = 0; pr.playing = false; pr.target = null; }
+    else if (cmd === 'play') pr.playing = true;
+    else if (cmd === 'stop') pr.playing = false;
+    else if (cmd === 'next') {
+      const nxt = sections.find((el) => secTarget(el) > pr.y + 5);
+      if (nxt) { pr.target = secTarget(nxt); if (reduce) { pr.y = pr.target; pr.target = null; } }
+    }
+    prRender();
+  }
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const max = scriptEl.scrollHeight - 200;
+    if (pr.target !== null) {
+      const d = pr.target - pr.y;
+      if (Math.abs(d) < 1) { pr.y = pr.target; pr.target = null; } else pr.y += d * Math.min(1, dt * 6);
+      prRender();
+    } else if (pr.playing && pr.y < max) { pr.y = Math.min(max, pr.y + 18 * dt); prRender(); }
+    cfTick();
+    requestAnimationFrame(tick);
+  }
+
+  // ---------- Cue Flash ----------
+  const flash = $('flash'), flashMsg = $('flash-msg'), flashSub = $('flash-sub');
+  const cf = { clearAt: 0, timerEnd: 0, timerMsg: '' };
+  function cfShow(text, mode, blink, sub) {
+    flash.className = 'flash ' + (mode && mode !== 'dark' ? mode : '') + (blink ? ' blink' : '');
+    flashMsg.textContent = text;
+    flashMsg.className = 'msg' + (text.length > 18 ? ' small' : '');
+    flashSub.textContent = sub || '';
+  }
+  function cfClear() { cf.clearAt = 0; cf.timerEnd = 0; flash.className = 'flash empty'; flashMsg.className = 'msg'; flashMsg.textContent = 'STANDING BY'; flashSub.textContent = ''; $('cf-state').textContent = 'clear'; }
+  function cfSend(m) {
+    cf.clearAt = 0; cf.timerEnd = 0;
+    if (m.action === 'clear') { cfClear(); return 'clear'; }
+    if (m.action === 'timer') {
+      cf.timerEnd = Date.now() + m.seconds * 1000; cf.timerMsg = m.message || ''; cf.mode = m.mode || 'dark';
+      $('cf-state').textContent = 'timer ' + fmt(m.seconds * 1000);
+      cfTick(); return 'timer ' + fmt(m.seconds * 1000) + ' "' + m.message + '"';
+    }
+    const sub = m.clearAfter ? 'clears in ' + m.clearAfter + ' s' : '';
+    cfShow(m.message, m.mode, m.flash, sub);
+    if (m.clearAfter) cf.clearAt = Date.now() + m.clearAfter * 1000;
+    $('cf-state').textContent = (m.mode || 'dark') + (m.flash ? ' · flashing' : '');
+    return '"' + m.message + '" (' + (m.mode || 'dark') + ')';
+  }
+  function fmt(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function cfTick() {
+    const now = Date.now();
+    if (cf.clearAt) {
+      const left = cf.clearAt - now;
+      if (left <= 0) cfClear(); else flashSub.textContent = 'clears in ' + Math.ceil(left / 1000) + ' s';
+    }
+    if (cf.timerEnd) {
+      const left = cf.timerEnd - now, over = left <= 0;
+      flash.className = 'flash ' + (over ? 'urgent' : (cf.mode !== 'dark' ? cf.mode : '')) + (!over && left <= 60000 ? ' warn' : '');
+      flashMsg.className = 'msg'; flashMsg.textContent = over ? 'TIME' : fmt(left); flashSub.textContent = cf.timerMsg;
+    }
+  }
+
+  // ---------- Solari board ----------
+  const W = { flight: 6, dest: 16, gate: 3, depart: 5, status: 9 };
+  const COLS = Object.keys(W);
+  const COLORS = { 'ON TIME': '#6fd36a', 'BOARDING': '#6fd36a', 'GATE OPEN': '#6fd36a', 'LAST CALL': '#ffb545', 'FINAL CALL': '#ffb545', 'DELAYED': '#ff5a4e', 'CANCELLED': '#ff5a4e', 'DEPARTED': '#8e9399' };
+  const ROWS = DATA.board.rowCount;
+  const board = $('board');
+  const tiles = [];
+  board.innerHTML = '<div class="board-title">' + escapeHtml(DATA.board.name) + '</div>';
+  const head = document.createElement('div'); head.className = 'brow bhead';
+  COLS.forEach((k) => { const c = document.createElement('div'); c.className = 'bcell'; c.style.width = 'calc(var(--t) * ' + (W[k] * 0.84) + ')'; c.textContent = DATA.board.labels[k]; head.appendChild(c); });
+  board.appendChild(head);
+  for (let r = 0; r < ROWS; r++) {
+    const row = document.createElement('div'); row.className = 'brow';
+    const rowTiles = {};
+    COLS.forEach((k) => {
+      const cell = document.createElement('div'); cell.className = 'bcell';
+      rowTiles[k] = [];
+      for (let i = 0; i < W[k]; i++) { const t = document.createElement('div'); t.className = 'tile'; t.dataset.ch = ' '; cell.appendChild(t); rowTiles[k].push(t); }
+      row.appendChild(cell);
+    });
+    board.appendChild(row); tiles.push(rowTiles);
+  }
+  const FLAP = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-';
+  function setTile(t, ch, color, animate) {
+    t.style.color = color;
+    if (t.dataset.ch === ch) return;
+    if (!animate || reduce) { t.textContent = ch; t.dataset.ch = ch; return; }
+    let i = Math.max(0, FLAP.indexOf(t.dataset.ch)); const end = FLAP.indexOf(ch) < 0 ? 0 : FLAP.indexOf(ch);
+    let steps = 0;
+    const step = () => {
+      i = (i + 1) % FLAP.length; steps++;
+      const done = i === end || steps > 14;
+      const c = done ? ch : FLAP[i];
+      t.textContent = c; t.dataset.ch = done ? ch : c;
+      t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
+      if (!done) setTimeout(step, 45 + Math.random() * 25);
+    };
+    setTimeout(step, Math.random() * 300);
+  }
+  function boardShow(cueIndex, animate) {
+    const cue = DATA.board.cues[cueIndex];
+    for (let r = 0; r < ROWS; r++) {
+      const data = cue.rows[r] || {};
+      const color = COLORS[(data.status || '').trim()] || '#F5F1E6';
+      COLS.forEach((k) => {
+        const s = String(data[k] || '').toUpperCase().padEnd(W[k]).slice(0, W[k]);
+        rowTiles(r, k).forEach((t, i) => setTile(t, s[i], k === 'status' ? color : '#F5F1E6', animate));
+      });
+    }
+    $('sb-state').textContent = 'cue: ' + cue.name;
+  }
+  function rowTiles(r, k) { return tiles[r][k]; }
+
+  // ---------- Companion ----------
+  const keys = $('keys'), log = $('log');
+  const keyEls = {};
+  const byPos = Object.fromEntries(DATA.buttons.map((b) => [b.row + '/' + b.column, b.name]));
+  for (let r = 0; r <= 4; r++) for (let c = 0; c <= 6; c++) {
+    const k = document.createElement('div');
+    const name = byPos[r + '/' + c];
+    k.className = 'key-btn' + (name ? '' : ' blank');
+    k.textContent = name || '';
+    keys.appendChild(k); keyEls[r + '/' + c] = k;
+  }
+  const ROWNAME = ['lights', 'QLab', 'vMix', 'X32', 'Solari'];
+  function press(a, heading) {
+    setTimeout(() => {
+      const k = keyEls[a.row + '/' + a.column];
+      if (k) { k.classList.remove('fade'); k.classList.add('hit'); setTimeout(() => { k.classList.add('fade'); k.classList.remove('hit'); }, 250); }
+      const li = document.createElement('li'); li.className = 'fresh';
+      li.innerHTML = '<span class="key">' + a.page + '/' + a.row + '/' + a.column + '</span><span>' + ROWNAME[a.row] + '</span><span>' + escapeHtml(a.label) + (a.delayMs ? ' (after ' + a.delayMs + ' ms)' : '') + '</span>';
+      heading.after(li);
+      setTimeout(() => li.classList.remove('fresh'), 1500);
+      if (a.row === 4 && a.column >= 1 && a.column <= DATA.board.cues.length) boardShow(a.column - 1, true);
+      if (a.row === 4 && a.column === 0) boardShow(0, true);
+    }, a.delayMs || 0);
+  }
+  function logHeading(text) {
+    const first = log.querySelector('.none'); if (first) log.innerHTML = '';
+    const h = document.createElement('li'); h.className = 'go'; h.textContent = text;
+    log.prepend(h); return h;
+  }
+
+  // ---------- Engine ----------
+  let standby = 0; // index into tops
+  let live = -1;
+  let crewPending = null;
+  function render() {
+    DATA.cues.forEach((c) => { const li = $('cue-' + c.id); li.classList.remove('live', 'next', 'done'); });
+    tops.forEach((c, i) => {
+      const group = [c, ...childrenOf(c.id)];
+      group.forEach((g) => {
+        const li = $('cue-' + g.id);
+        if (i === live) li.classList.add('live'); else if (i < live) li.classList.add('done');
+        if (i === standby) li.classList.add('next');
+      });
+    });
+    const nx = tops[standby];
+    $('standby').innerHTML = nx ? '<b>STANDBY</b>' + nx.label + ' ' + escapeHtml(nx.name) : '<b>END</b>Show complete. Press Reset to run it again.';
+    $('go').disabled = !nx;
+    $('back').disabled = standby === 0;
+    $('crew').classList.toggle('on', !!crewPending);
+    if (crewPending) $('crew-text').textContent = crewPending.label + ' ' + crewPending.name + (crewPending.notes ? '. ' + crewPending.notes + '.' : '');
+    const liveEl = live >= 0 ? $('cue-' + tops[live].id) : null;
+    if (liveEl) liveEl.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function bump(id) { const el = $(id); el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+  function go() {
+    const cue = tops[standby]; if (!cue) return;
+    live = standby; standby += 1; crewPending = null;
+    const group = [cue, ...childrenOf(cue.id)];
+    const sent = [];
+    const heading = logHeading('GO ' + cue.label + ' · ' + cue.name);
+    let presses = 0;
+    group.forEach((g) => {
+      if (g.manual) crewPending = g;
+      g.actions.forEach((a) => { press(a, heading); presses++; });
+    });
+    if (presses) { sent.push('<strong>Companion</strong> ' + presses + (presses === 1 ? ' press' : ' presses')); bump('p-companion'); }
+    if (group.some((g) => g.actions.some((a) => a.row === 4))) bump('p-solari');
+    group.forEach((g) => {
+      if (g.prompter) { prCommand(g.prompter); sent.push('<strong>Prompter</strong> ' + g.prompter); bump('p-prompter'); }
+      if (g.cueflash) { sent.push('<strong>Cue Flash</strong> ' + escapeHtml(cfSend(g.cueflash))); bump('p-flash'); }
+    });
+    if (crewPending) sent.push('<strong>Crew</strong> do-now card, nothing sent to a device');
+    $('sent').innerHTML = 'GO ' + cue.label + ': ' + (sent.length ? sent.join(' · ') : 'nothing sent');
+    if (!presses) { const li = document.createElement('li'); li.innerHTML = '<span class="none">No buttons on this cue.</span>'; heading.after(li); }
+    render();
+  }
+  function back() {
+    if (standby === 0) return;
+    standby -= 1; live = standby - 1; crewPending = null;
+    $('sent').innerHTML = 'BACK: standby moves to ' + tops[standby].label + '. This show sends nothing on Back, so the screens stay put.';
+    render();
+  }
+  function reset() {
+    standby = 0; live = -1; crewPending = null;
+    const heading = logHeading('RESET');
+    DATA.onReset.forEach((a) => press(a, heading));
+    prCommand('top'); cfClear();
+    $('sent').innerHTML = 'RESET: <strong>Companion</strong> Preshow reset · <strong>Prompter</strong> top · <strong>Cue Flash</strong> clear';
+    render();
+  }
+  $('go').addEventListener('click', go);
+  $('back').addEventListener('click', back);
+  $('reset').addEventListener('click', reset);
+  $('crew-done').addEventListener('click', () => { if (crewPending) $('sent').innerHTML = crewPending.label + ' marked done by the deck crew.'; crewPending = null; render(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' || e.repeat) return;
+    const t = e.target; if (t && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.isContentEditable)) return;
+    e.preventDefault(); go();
+  });
+
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  boardShow(0, false); prRender(); render();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
