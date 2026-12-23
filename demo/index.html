@@ -228,21 +228,21 @@ const DATA = {"lines":["NOW BOARDING","A short airport revue, written for the Up
     else if (/^\(/.test(line)) p.className = 'dir';
     scriptEl.appendChild(p);
   });
-  const pr = { y: 0, playing: false, target: null };
+  const pr = { y: 0, playing: false, target: null, idx: 1 }; // idx: the section CueControl last moved to; the title lines sit in section 1
   const secTarget = (el) => Math.max(0, el.offsetTop - 95);
   const secAt = (y) => sections.filter((el) => secTarget(el) <= y + 5).length;
   function prRender() {
     scriptEl.style.transform = 'translateY(' + (-pr.y) + 'px)';
-    const n = secAt(pr.target !== null ? pr.target : pr.y);
-    $('pr-state').textContent = (n ? 'scene ' + n : 'at top') + ' · ' + (pr.playing ? 'playing' : 'paused');
+    const n = Math.max(pr.idx, secAt(pr.target !== null ? pr.target : pr.y));
+    $('pr-state').textContent = (pr.y < 1 && pr.target === null ? 'at top' : 'scene ' + n) + ' · ' + (pr.playing ? 'playing' : 'paused');
   }
   function prCommand(cmd) {
-    if (cmd === 'top') { pr.y = 0; pr.playing = false; pr.target = null; }
+    if (cmd === 'top') { pr.y = 0; pr.playing = false; pr.target = null; pr.idx = 1; }
     else if (cmd === 'play') pr.playing = true;
     else if (cmd === 'stop') pr.playing = false;
     else if (cmd === 'next') {
-      const nxt = sections.find((el) => secTarget(el) > pr.y + 150); // a heading already near the reading line counts as the current section
-      if (nxt) { pr.target = secTarget(nxt); if (reduce) { pr.y = pr.target; pr.target = null; } }
+      const to = Math.max(pr.idx, secAt(pr.y)) + 1;
+      if (to <= sections.length) { pr.idx = to; pr.target = secTarget(sections[to - 1]); if (reduce) { pr.y = pr.target; pr.target = null; } }
     }
     prRender();
   }
