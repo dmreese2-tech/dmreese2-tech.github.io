@@ -133,6 +133,35 @@
   .button:hover { border-color: var(--accent); color: var(--accent); }
   .button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .button.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
+  .att button.on.late { border-color: var(--accent); color: var(--accent); background: rgba(232,163,61,.12); }
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 520px; }
+  .cal .dow { font: 500 11px/16px var(--font-mono); color: var(--text-faint); text-align: center; }
+  .cal button { min-height: 48px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 3px; font: 500 13px/16px var(--font-mono); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .cal button small { font-size: 9px; line-height: 10px; color: var(--text-faint); }
+  .cal button.call { box-shadow: inset 0 -3px 0 var(--signal); }
+  .cal button.conflict { border-color: #E07A5F; background: rgba(224,122,95,.14); }
+  .cal button.free { border-color: #3E8E5E; background: rgba(62,142,94,.12); }
+  .cal button:disabled { cursor: default; }
+  .cal .blank { min-height: 48px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-muted); margin: 10px 0; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; border: 1px solid var(--border); }
+  .matrix { overflow-x: auto; }
+  .matrix table { border-collapse: collapse; font-size: 13px; min-width: 520px; }
+  .matrix th, .matrix td { border-bottom: 1px solid var(--border); padding: 7px 10px; text-align: center; }
+  .matrix th { font: 500 11px/14px var(--font-mono); color: var(--text-faint); font-weight: 500; }
+  .matrix td:first-child, .matrix th:first-child { text-align: left; }
+  .stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 16 / 9; background: #20262E; border: 1px solid var(--border-strong); border-radius: 4px; cursor: crosshair; overflow: hidden; }
+  .stage .apron { position: absolute; left: 0; right: 0; bottom: 0; height: 14%; background: #262D36; border-top: 1px dashed var(--border-strong); font: 500 10px/14px var(--font-mono); color: var(--text-faint); text-align: center; padding-top: 4px; }
+  .stage .lbl { position: absolute; top: 6px; font: 500 10px/14px var(--font-mono); color: var(--text-faint); }
+  .stage .mk { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 12px/26px var(--font-mono); text-align: center; cursor: pointer; border: 0; }
+  .stage.ro { cursor: default; } .stage.ro .mk { cursor: default; }
+  .page { position: relative; background: #F4F1EA; color: #1A1A1A; max-width: 520px; padding: 28px 30px 40px; border-radius: 2px; font: 400 14px/22px Georgia, serif; cursor: crosshair; }
+  .page p { margin: 0 0 8px; max-width: none; }
+  .page .sh { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-top: 12px; }
+  .page .sd { font-style: italic; color: #555; }
+  .page .cm { position: absolute; transform: translate(-50%, -50%); background: #E8A33D; color: #0B0E11; font: 600 11px/16px var(--font-mono); padding: 1px 6px; border-radius: 2px; cursor: pointer; border: 0; white-space: nowrap; }
+  .page.ro { cursor: default; }
+  .page .pn { position: absolute; bottom: 10px; right: 16px; font: 400 11px/14px var(--font-mono); color: #777; }
 </style>
 </head>
 <body>
@@ -142,7 +171,7 @@
   <div class="uc-wrap" style="padding-top:48px;padding-bottom:64px">
     <p class="eyebrow">Demo · TechDesk</p>
     <h1>The production office, in one page.</h1>
-    <p class="lead">TechDesk keeps a show's people, calls, scenes, props, stock, mic plot and cue list in one place. This page lets you click through a made-up company preparing the Now Boarding demo show. Switch who you are signed in as to see how each person gets a different view.</p>
+    <p class="lead">TechDesk keeps a show's people, calls, scenes, props, stock, mic plot and cue list in one place. This page lets you click through every section of the app, with a made-up company preparing the Now Boarding demo show. Switch who you are signed in as to see how each person gets a different view.</p>
     <div class="sim-note" role="note"><b>SIMULATION</b><p>This page imitates TechDesk with mock data. It is not connected to any database, nothing you do here is saved or sent anywhere, and every name is invented. Reload or press Reset to start over.</p></div>
 
     <div class="toolbar">
@@ -166,7 +195,7 @@
     </div>
 
     <div class="after">
-      <div><strong>What is real</strong><p>The sections, the phases, prop sources, attendance marks, the tech-week stock conflict check, the mic plot built from the cast list, department cue numbering and the CSV export all follow how TechDesk works.</p></div>
+      <div><strong>What is real</strong><p>All 19 sections in the menu match the real app, and the rules behind them follow how TechDesk works: phases, call sheets and roll, availability conflicts, prop and costume sources, the tech-week stock check, set pieces built from stock, the mic plot, department cue numbering and cue marks on the script page.</p></div>
       <div><strong>What is pretend</strong><p>The company, the people, the dates and the stock are made up. The real app saves to a shared database, keeps every member's screen in sync and checks each change on the server, which this page only acts out.</p></div>
       <div><strong>How it fits</strong><p>The Run of Show cue list here is the Now Boarding show. In the booth it goes into CueControl, which calls the show. The other demo plays that part.</p></div>
     </div>
@@ -185,7 +214,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // ---- Mock data. Every name, date and number below is invented for the demo.
+  // ---- Mock data. Every name, date, place and number below is invented for the demo.
   function seed() {
     return {
       shows: [
@@ -195,52 +224,65 @@
         { id: 'ss', title: 'Spring Showcase', phase: 'design', venue: 'Main Stage', director: 'Robin A.', tech: ['Apr 12', 'Apr 17'], opens: 'Fri Apr 16' },
         { id: 'fs', title: 'Fall Shorts', phase: 'strike', venue: 'Studio Theater', director: 'Kai O.', tech: ['Nov 2', 'Nov 6'], opens: 'Closed' },
       ],
+      // Rosters are company-wide; each person has a role on this show.
       people: [
-        { id: 'p1', kind: 'cast', name: 'Riley M.', role: 'Host', cat: 'Lead', miced: true, email: 'riley@example.org', phone: '555-0101' },
-        { id: 'p2', kind: 'cast', name: 'Sam T.', role: 'Gate Agent', cat: 'Lead', miced: true, email: 'sam@example.org', phone: '555-0102' },
-        { id: 'p3', kind: 'cast', name: 'Jamie L.', role: 'Traveler', cat: 'Supporting', miced: true, email: 'jamie@example.org', phone: '555-0103' },
-        { id: 'p4', kind: 'cast', name: 'Avery K.', role: 'Ensemble', cat: 'Ensemble', miced: false, email: 'avery@example.org', phone: '555-0104' },
-        { id: 'p5', kind: 'cast', name: 'Morgan D.', role: 'Ensemble', cat: 'Ensemble', miced: false, email: 'morgan@example.org', phone: '555-0105' },
-        { id: 'p6', kind: 'band', name: 'Casey R.', role: 'Keys', electric: true, email: 'casey@example.org', phone: '555-0106' },
-        { id: 'p7', kind: 'band', name: 'Dana F.', role: 'Upright bass', electric: false, email: 'dana@example.org', phone: '555-0107' },
-        { id: 'p8', kind: 'crew', name: 'Taylor B.', role: 'Stage manager', email: 'taylor@example.org', phone: '555-0108' },
-        { id: 'p9', kind: 'crew', name: 'Quinn H.', role: 'Props master', email: 'quinn@example.org', phone: '555-0109' },
-        { id: 'p10', kind: 'crew', name: 'Drew S.', role: 'Board op', email: 'drew@example.org', phone: '555-0110' },
-        { id: 'p11', kind: 'crew', name: 'Parker N.', role: 'Deck crew', email: 'parker@example.org', phone: '555-0111' },
+        { id: 'a1', kind: 'actors', name: 'Riley M.', role: 'Host', cat: 'Lead', miced: true, groups: ['Leads'], email: 'riley@example.org', phone: '555-0101', shows: 4 },
+        { id: 'a2', kind: 'actors', name: 'Sam T.', role: 'Gate Agent', cat: 'Lead', miced: true, groups: ['Leads'], email: 'sam@example.org', phone: '555-0102', shows: 2 },
+        { id: 'a3', kind: 'actors', name: 'Jamie L.', role: 'Traveler', cat: 'Supporting', miced: true, groups: [], email: 'jamie@example.org', phone: '555-0103', shows: 1 },
+        { id: 'a4', kind: 'actors', name: 'Avery K.', role: 'Ensemble', cat: 'Ensemble', miced: false, groups: ['Ensemble 1'], email: 'avery@example.org', phone: '555-0104', shows: 3 },
+        { id: 'a5', kind: 'actors', name: 'Morgan D.', role: 'Ensemble', cat: 'Ensemble', miced: false, groups: ['Ensemble 1'], email: 'morgan@example.org', phone: '555-0105', shows: 1 },
+        { id: 'm1', kind: 'musicians', name: 'Casey R.', role: 'Keys', section: 'Rhythm', electric: true, monitor: true, groups: [], email: 'casey@example.org', phone: '555-0106', shows: 5 },
+        { id: 'm2', kind: 'musicians', name: 'Dana F.', role: 'Upright bass', section: 'Rhythm', electric: false, monitor: true, groups: [], email: 'dana@example.org', phone: '555-0107', shows: 2 },
+        { id: 'c1', kind: 'crew', name: 'Taylor B.', role: 'Stage Manager', dept: 'Stage Management', groups: [], email: 'taylor@example.org', phone: '555-0108', shows: 6 },
+        { id: 'c2', kind: 'crew', name: 'Quinn H.', role: 'Props Master', dept: 'Props', groups: [], email: 'quinn@example.org', phone: '555-0109', shows: 3 },
+        { id: 'c3', kind: 'crew', name: 'Drew S.', role: 'Board Op', dept: 'Electrics', groups: ['Electrics'], email: 'drew@example.org', phone: '555-0110', shows: 4 },
+        { id: 'c4', kind: 'crew', name: 'Parker N.', role: 'Deck Crew', dept: 'Stage Management', groups: ['Deck'], email: 'parker@example.org', phone: '555-0111', shows: 2 },
+        { id: 'c5', kind: 'crew', name: 'Rowan C.', role: 'Costume Lead', dept: 'Costumes', groups: [], email: 'rowan@example.org', phone: '555-0112', shows: 2 },
+        { id: 's1', kind: 'staff', name: 'Jesse W.', role: 'Director', area: 'Artistic', wide: true, groups: [], email: 'jesse@example.org', phone: '555-0113', shows: 7 },
+        { id: 's2', kind: 'staff', name: 'Lee P.', role: 'Producer', area: 'Production', wide: true, groups: [], email: 'lee@example.org', phone: '555-0114', shows: 7 },
+        { id: 's3', kind: 'staff', name: 'Noa V.', role: 'Choreographer', area: 'Artistic', wide: false, groups: [], email: 'noa@example.org', phone: '555-0115', shows: 2 },
+        { id: 's4', kind: 'staff', name: 'Kit G.', role: 'Music Director', area: 'Music', wide: false, groups: [], email: 'kit@example.org', phone: '555-0116', shows: 3 },
       ],
       scenes: [
-        { id: 's1', type: 'scene', num: '1', title: 'The terminal at dawn', cast: ['p1', 'p4', 'p5'] },
-        { id: 's2', type: 'number', num: '2', title: 'Boarding', cast: ['p2', 'p3', 'p4', 'p5'] },
-        { id: 's3', type: 'scene', num: '3', title: 'The delay', cast: ['p1', 'p3'] },
-        { id: 's4', type: 'number', num: '4', title: 'Final call', cast: ['p1', 'p2', 'p3', 'p4', 'p5'] },
+        { id: 'sc1', type: 'scene', act: 1, num: '1', title: 'The terminal at dawn' },
+        { id: 'sc2', type: 'number', act: 1, num: '2', title: 'Boarding' },
+        { id: 'sc3', type: 'scene', act: 1, num: '3', title: 'The delay' },
+        { id: 'sc4', type: 'number', act: 1, num: '4', title: 'Final call' },
       ],
-      calls: [
-        { id: 'c1', title: 'Cue-to-cue', when: 'Mon Feb 1 · 6:00 PM', where: 'Main Stage', scenes: ['s1', 's2', 's3', 's4'], slots: [
-          { id: 'a', role: 'Stage manager', who: 'p8', att: 'present' },
-          { id: 'b', role: 'Board op', who: 'p10', att: 'present' },
-          { id: 'c', role: 'Deck crew', who: 'p11', att: 'pending' },
-          { id: 'd', role: 'Deck crew', who: null, att: 'pending' },
-          { id: 'e', role: 'Props run crew', who: null, att: 'pending' },
-        ] },
-        { id: 'c2', title: 'Rehearsal: Boarding number', when: 'Tue Feb 2 · 7:00 PM', where: 'Rehearsal Hall', scenes: ['s2'], slots: [
-          { id: 'a', role: 'Stage manager', who: 'p8', att: 'pending' },
-          { id: 'b', role: 'Gate Agent', who: 'p2', att: 'pending' },
-          { id: 'c', role: 'Traveler', who: 'p3', att: 'pending' },
-          { id: 'd', role: 'Ensemble', who: 'p4', att: 'pending' },
-          { id: 'e', role: 'Ensemble', who: 'p5', att: 'pending' },
-        ] },
-        { id: 'c3', title: 'First dress', when: 'Wed Feb 3 · 6:30 PM', where: 'Main Stage', scenes: ['s1', 's2', 's3', 's4'], slots: [
-          { id: 'a', role: 'Host', who: 'p1', att: 'pending' },
-          { id: 'b', role: 'Stage manager', who: 'p8', att: 'pending' },
-          { id: 'c', role: 'Props run crew', who: null, att: 'pending' },
-        ] },
+      characters: [
+        { id: 'h1', name: 'Host', actor: 'a1', scenes: ['sc1', 'sc3', 'sc4'] },
+        { id: 'h2', name: 'Gate Agent', actor: 'a2', scenes: ['sc2', 'sc4'] },
+        { id: 'h3', name: 'Traveler', actor: 'a3', scenes: ['sc2', 'sc3', 'sc4'] },
+        { id: 'h4', name: 'Passenger 1', actor: 'a4', scenes: ['sc1', 'sc2', 'sc4'] },
+        { id: 'h5', name: 'Passenger 2', actor: 'a5', scenes: ['sc1', 'sc2', 'sc4'] },
+      ],
+      // Each schedule entry is also its call sheet: called people, open positions, and the roll.
+      schedule: [
+        { id: 'e1', label: 'Load-in', day: 'Sat Jan 30', date: 30, month: 1, time: '9:00 AM to 5:00 PM', place: 'Main Stage', tech: false, scenes: [], gear: ['4×8 platform top ×4'], called: ['c1', 'c3', 'c4'], open: [], roll: { c1: 'present', c3: 'present', c4: 'late' } },
+        { id: 'e2', label: 'Cue-to-cue', day: 'Mon Feb 1', date: 1, month: 2, time: '6:00 PM to 10:00 PM', place: 'Main Stage', tech: true, scenes: ['sc1', 'sc2', 'sc3', 'sc4'], gear: [], called: ['c1', 'c3', 'c4', 'a1', 'a2', 'a3'], open: [{ id: 'o1', role: 'Deck Crew', who: null }, { id: 'o2', role: 'Props Run Crew', who: null }], roll: {} },
+        { id: 'e3', label: 'Rehearsal: Boarding number', day: 'Tue Feb 2', date: 2, month: 2, time: '7:00 PM to 9:30 PM', place: 'Rehearsal Hall', tech: true, scenes: ['sc2'], gear: [], called: ['c1', 'a2', 'a3', 'a4', 'a5', 's3'], open: [], roll: {} },
+        { id: 'e4', label: 'First dress', day: 'Wed Feb 3', date: 3, month: 2, time: '6:30 PM to 10:30 PM', place: 'Main Stage', tech: true, scenes: ['sc1', 'sc2', 'sc3', 'sc4'], gear: ['Wireless mic pack and lav ×3'], called: ['c1', 'c2', 'c3', 'c5', 'a1', 'a2', 'a3', 'a4', 'a5', 'm1', 'm2'], open: [{ id: 'o3', role: 'Props Run Crew', who: null }], roll: {} },
+        { id: 'e5', label: 'Opening night', day: 'Fri Feb 5', date: 5, month: 2, time: 'Call 6:00 PM · Curtain 7:30 PM', place: 'Main Stage', tech: true, scenes: ['sc1', 'sc2', 'sc3', 'sc4'], gear: [], called: ['c1', 'c2', 'c3', 'c4', 'c5', 'a1', 'a2', 'a3', 'a4', 'a5', 'm1', 'm2'], open: [], roll: {} },
+        { id: 'e6', label: 'Strike', day: 'Sun Feb 7', date: 7, month: 2, time: '4:00 PM to 9:00 PM', place: 'Main Stage', tech: false, scenes: [], gear: [], called: ['c1', 'c3', 'c4'], open: [{ id: 'o4', role: 'Strike Crew', who: null }, { id: 'o5', role: 'Strike Crew', who: null }], roll: {} },
+      ],
+      // Availability belongs to a person, not a show. Day numbers are in February.
+      avail: { a1: { conflict: [2], free: [] }, c2: { conflict: [], free: [] }, a4: { conflict: [3], free: [] }, c3: { conflict: [], free: [1, 3, 5, 7] } },
+      choreo: [
+        { id: 'k1', scene: 'sc2', title: 'Boarding line', notes: 'Ensemble forms a queue SR to SL on the downbeat; Gate Agent checks passes on counts 5 to 8.', video: 'Rehearsal video, Jan 19', marks: [{ x: 22, y: 40 }, { x: 40, y: 45 }, { x: 58, y: 50 }, { x: 76, y: 55 }] },
+        { id: 'k2', scene: 'sc4', title: 'Final call button', notes: 'Full company in two lines for the button. Host center on the last chord.', video: 'Choreographer reference', marks: [{ x: 50, y: 30 }, { x: 30, y: 62 }, { x: 70, y: 62 }] },
+      ],
+      costumes: [
+        { id: 'w1', name: 'Host blazer and lanyard', actor: 'a1', scene: 'sc1', source: 'inventory', acquired: true },
+        { id: 'w2', name: 'Gate agent uniform', actor: 'a2', scene: 'sc2', source: 'buy', acquired: false },
+        { id: 'w3', name: 'Rain poncho', actor: 'a3', scene: 'sc3', source: 'bring_in', acquired: false },
+        { id: 'w4', name: 'Travel outfits (2)', actor: 'a4', scene: 'sc1', source: 'inventory', acquired: true },
       ],
       props: [
-        { id: 'r1', name: 'Rolling suitcases (4)', source: 'inventory', scene: 's1', acquired: true, where: 'Prop shelf B' },
-        { id: 'r2', name: 'Boarding pass stack', source: 'build', scene: 's2', acquired: false, where: '' },
-        { id: 'r3', name: 'Gate agent handheld mic (dummy)', source: 'buy', scene: 's2', acquired: false, where: '' },
-        { id: 'r4', name: 'Luggage cart', source: 'inventory', scene: 's3', acquired: true, where: 'Scene shop' },
-        { id: 'r5', name: 'Golf umbrella', source: 'bring_in', scene: 's3', acquired: false, where: '' },
+        { id: 'r1', name: 'Rolling suitcases (4)', source: 'inventory', scene: 'sc1', acquired: true, where: 'Prop shelf B' },
+        { id: 'r2', name: 'Boarding pass stack', source: 'build', scene: 'sc2', acquired: false, where: '' },
+        { id: 'r3', name: 'Gate agent handheld mic (dummy)', source: 'buy', scene: 'sc2', acquired: false, where: '' },
+        { id: 'r4', name: 'Luggage cart', source: 'inventory', scene: 'sc3', acquired: true, where: 'Scene shop' },
+        { id: 'r5', name: 'Golf umbrella', source: 'bring_in', scene: 'sc3', acquired: false, where: '' },
       ],
       inventory: [
         { id: 'i1', asset: 'LX-0142', name: 'ETC Source Four 26° 750W', cat: 'Electrics', total: 24, broken: 2, use: { nb: 12, lk: 10 } },
@@ -248,87 +290,120 @@
         { id: 'i3', asset: 'SND-0055', name: 'Shure SM58', cat: 'Sound', total: 12, broken: 1, use: { nb: 2, lk: 4 } },
         { id: 'i4', asset: 'PRP-0007', name: 'Rolling suitcase', cat: 'Props', total: 8, broken: 0, use: { nb: 4, lk: 0 } },
         { id: 'i5', asset: 'SET-0120', name: '4×8 platform top', cat: 'Scenic', total: 10, broken: 1, use: { nb: 4, lk: 6 } },
+        { id: 'i6', asset: 'SET-0131', name: '24" platform leg', cat: 'Scenic', total: 40, broken: 0, use: { nb: 16, lk: 12 } },
+      ],
+      setPieces: [
+        { id: 'p1', name: 'Gate 9 check-in desk', scene: 'sc1', status: 'built', parts: [['i5', 2], ['i6', 8]] },
+        { id: 'p2', name: 'Departure lounge riser', scene: 'sc2', status: 'building', parts: [['i5', 2], ['i6', 8]] },
+        { id: 'p3', name: 'Window wall flats', scene: 'sc3', status: 'not started', parts: [] },
       ],
       cues: [
-        { id: 'q1', dept: 'LX', num: '1', what: 'House to half, preshow look', scene: 's1' },
-        { id: 'q2', dept: 'SND', num: '1', what: 'Terminal ambience loop', scene: 's1' },
-        { id: 'q3', dept: 'VID', num: '1', what: 'Board: morning departures', scene: 's1' },
-        { id: 'q4', dept: 'LX', num: '2', what: 'Host special, mics live', scene: 's1' },
-        { id: 'q5', dept: 'LX', num: '3', what: 'Gate lights, boarding', scene: 's2' },
-        { id: 'q6', dept: 'SND', num: '2', what: 'Boarding chime', scene: 's2' },
-        { id: 'q7', dept: 'VID', num: '2', what: 'Board: boarding', scene: 's2' },
-        { id: 'q8', dept: 'SND', num: '3', what: 'Thunder', scene: 's3' },
-        { id: 'q9', dept: 'LX', num: '4', what: 'Lightning', scene: 's3' },
-        { id: 'q10', dept: 'VID', num: '3', what: 'Board: delays, storm on screen', scene: 's3' },
-        { id: 'q11', dept: 'DECK', num: '1', what: 'Luggage cart off SR', scene: 's3' },
-        { id: 'q12', dept: 'LX', num: '5', what: 'Storm clears, final call', scene: 's4' },
-        { id: 'q13', dept: 'VID', num: '4', what: 'Board: final call', scene: 's4' },
-        { id: 'q14', dept: 'LX', num: '6', what: 'Blackout', scene: 's4' },
+        { id: 'q1', dept: 'LX', num: '1', what: 'House to half, preshow look', scene: 'sc1' },
+        { id: 'q2', dept: 'SND', num: '1', what: 'Terminal ambience loop', scene: 'sc1' },
+        { id: 'q3', dept: 'VID', num: '1', what: 'Board: morning departures', scene: 'sc1' },
+        { id: 'q4', dept: 'LX', num: '2', what: 'Host special, mics live', scene: 'sc1' },
+        { id: 'q5', dept: 'LX', num: '3', what: 'Gate lights, boarding', scene: 'sc2' },
+        { id: 'q6', dept: 'SND', num: '2', what: 'Boarding chime', scene: 'sc2' },
+        { id: 'q7', dept: 'VID', num: '2', what: 'Board: boarding', scene: 'sc2' },
+        { id: 'q8', dept: 'SND', num: '3', what: 'Thunder', scene: 'sc3' },
+        { id: 'q9', dept: 'LX', num: '4', what: 'Lightning', scene: 'sc3' },
+        { id: 'q10', dept: 'VID', num: '3', what: 'Board: delays, storm on screen', scene: 'sc3' },
+        { id: 'q11', dept: 'DECK', num: '1', what: 'Luggage cart off SR', scene: 'sc3' },
+        { id: 'q12', dept: 'LX', num: '5', what: 'Storm clears, final call', scene: 'sc4' },
+        { id: 'q13', dept: 'VID', num: '4', what: 'Board: final call', scene: 'sc4' },
+        { id: 'q14', dept: 'LX', num: '6', what: 'Blackout', scene: 'sc4' },
       ],
+      script: { version: 'cues', versions: [['original', 'Original', 'Jan 4'], ['cues', 'Script with cues', 'Jan 28'], ['blocking', 'Script with blocking notes', 'Jan 21']], marks: [{ cue: 'q1', x: 82, y: 22 }, { cue: 'q4', x: 82, y: 38 }, { cue: 'q5', x: 82, y: 58 }] },
+      links: [
+        { id: 'l1', cat: 'Headshots', label: 'Headshot upload', audience: 'Cast', url: 'forms.example.org/headshots' },
+        { id: 'l2', cat: 'Bios', label: 'Program bio form', audience: 'Cast and band', url: 'forms.example.org/bios' },
+        { id: 'l3', cat: 'Line Learning', label: 'Rehearsal tracks', audience: 'Cast', url: 'drive.example.org/tracks' },
+        { id: 'l4', cat: 'Marketing / Press', label: 'Press photo call sign-up', audience: 'Leads', url: 'forms.example.org/press' },
+      ],
+      settings: {
+        places: [['Main Stage', '12 Example Ave, stage door on the side'], ['Studio Theater', 'Same building, 2nd floor'], ['Rehearsal Hall', 'Community center, room B']],
+        locations: ['Electrics Cage', 'Prop shelf B', 'Scene shop', 'Costume loft'],
+        departments: [['Electrics', 'LX', true], ['Sound', 'SND', true], ['Video', 'VID', true], ['Stage Management', 'DECK', false], ['Props', '', true], ['Costumes', '', true]],
+        castTypes: ['Lead', 'Supporting', 'Ensemble'],
+        tz: 'America/New_York',
+        code: 'DEMO-4821',
+      },
     };
   }
 
   const PHASES = ['design', 'build', 'tech', 'run', 'strike'];
   const PHASE_LABELS = { design: 'Design', build: 'Build', tech: 'Tech', run: 'Run', strike: 'Strike' };
-  const PROP_SOURCES = { inventory: ['From Inventory', 'slate'], buy: ['Needs to Buy', 'amber'], build: ['Needs to Build', 'blue'], bring_in: ['Bring In', ''] };
+  const SOURCES = { inventory: ['From Inventory', 'slate'], buy: ['Needs to Buy', 'amber'], build: ['Needs to Build', 'blue'], bring_in: ['Bring In', ''] };
   const CUE_DEPTS = { LX: 'Lights', SND: 'Sound', VID: 'Video', DECK: 'Deck' };
   const CAST_ORDER = ['Lead', 'Supporting', 'Ensemble'];
+  const LINK_CATS = ['Headshots', 'Bios', 'References', 'Marketing / Press', 'Social Media', 'Line Learning', 'Forms', 'Other'];
 
-  // Who may do what. In the real app the database decides, by position.
+  // Sections cast and other limited readers don't see, as in the real app.
+  const LIMITED_HIDDEN = ['choreography', 'props', 'audio', 'inventory', 'set', 'runofshow', 'links', 'settings'];
+  // Who may write what. In the real app the database decides, by position.
   const VIEWS = {
     td: { label: 'Technical director', me: null, write: () => true, sees: () => true, contacts: true },
-    props: { label: 'Props master', me: 'p9', write: (m) => m === 'props' || m === 'calls-self', sees: () => true, contacts: true },
-    cast: { label: 'Riley M. (cast)', me: 'p1', write: () => false, sees: (m) => ['dashboard', 'calls', 'scenes', 'people'].includes(m), contacts: false },
+    props: { label: 'Props master', me: 'c2', write: (m) => m === 'props', sees: () => true, contacts: true },
+    cast: { label: 'Riley M. (cast)', me: 'a1', write: () => false, sees: (m) => !LIMITED_HIDDEN.includes(m), contacts: false },
   };
 
   const MODULES = [
-    { id: 'dashboard', label: 'Dashboard' },
-    { id: 'calls', label: 'Calls' },
-    { id: 'scenes', label: 'Scenes' },
-    { id: 'people', label: 'People' },
-    { id: 'props', label: 'Props' },
-    { id: 'inventory', label: 'Inventory' },
-    { id: 'audio', label: 'Audio' },
-    { id: 'runofshow', label: 'Run of Show' },
+    ['dashboard', 'Dashboard'], ['schedule', 'Schedule'], ['availability', 'Availability'], ['scenes', 'Scenes'], ['characters', 'Characters'],
+    ['crew', 'Crew'], ['actors', 'Actors'], ['musicians', 'Musicians'], ['staff', 'Staff'], ['choreography', 'Choreography'],
+    ['costumes', 'Costumes'], ['props', 'Props'], ['audio', 'Audio'], ['inventory', 'Inventory'], ['set', 'Set'],
+    ['runofshow', 'Run of Show'], ['script', 'Script'], ['links', 'Links'], ['settings', 'Settings'],
   ];
+  const ROSTERS = ['crew', 'actors', 'musicians', 'staff'];
 
   let S = seed();
   let view = 'td';
   let mod = 'dashboard';
   let filter = 'all';
   let showCsv = false;
+  let availFor = 'a1';
+  let choreoSel = 'k1';
+  let cueToPlace = 'q8';
   let note = '';
   let noteNo = false;
 
   const person = (id) => S.people.find((p) => p.id === id);
   const scene = (id) => S.scenes.find((s) => s.id === id);
   const sceneLabel = (id) => { const s = scene(id); return s ? (s.type === 'number' ? '♪ ' : 'Sc ') + s.num + ' · ' + s.title : '—'; };
+  const cueCode = (id) => { const q = S.cues.find((c) => c.id === id); return q ? q.dept + ' ' + q.num : '?'; };
   const V = () => VIEWS[view];
   const canWrite = (m) => V().write(m);
+  // Availability and sign-ups are personal: anyone edits their own.
+  const selfService = (m) => (m === 'availability' || m === 'schedule') && !!V().me;
 
   function say(msg, no) { note = msg; noteNo = !!no; }
-  function refuse(m) { say('Not saved: a ' + V().label.toLowerCase() + ' can read ' + m + ' but not change it. The real app refuses this on the server too.', true); }
+  function refuse(what) { say('Not saved: a ' + V().label.toLowerCase() + ' can read ' + what + ' but not change it. The real app refuses this on the server too.', true); }
 
   function renderNav() {
     const cur = S.shows.find((s) => s.id === 'nb');
     $('showchip').innerHTML = esc(cur.title) + '<span>' + PHASE_LABELS[cur.phase] + ' · opens ' + esc(cur.opens) + '</span>';
-    $('nav').innerHTML = MODULES.map((m) => {
-      const seen = V().sees(m.id);
-      const lock = !seen ? '<span class="lock">hidden</span>' : (m.id !== 'dashboard' && !canWrite(m.id) && !(m.id === 'calls' && canWrite('calls-self')) ? '<span class="lock">read</span>' : '');
-      return '<button type="button" data-mod="' + m.id + '"' + (m.id === mod ? ' aria-current="page"' : '') + '>' + m.label + lock + '</button>';
+    $('nav').innerHTML = MODULES.map(([id, label]) => {
+      let lock = '';
+      if (!V().sees(id)) lock = '<span class="lock">hidden</span>';
+      else if (id !== 'dashboard' && !canWrite(id)) lock = '<span class="lock">' + (selfService(id) ? 'own' : 'read') + '</span>';
+      return '<button type="button" data-mod="' + id + '"' + (id === mod ? ' aria-current="page"' : '') + '>' + label + lock + '</button>';
     }).join('');
   }
 
   function permTag(m) {
     if (m === 'dashboard') return '';
     if (canWrite(m)) return '<span class="perm write">You can edit this section</span>';
-    if (m === 'calls' && canWrite('calls-self')) return '<span class="perm read">Read only, but you can sign yourself up</span>';
+    if (m === 'availability' && V().me) return '<span class="perm read">You can edit your own availability</span>';
+    if (m === 'schedule' && V().me) return '<span class="perm read">Read only, but you can sign yourself up</span>';
     return '<span class="perm read">Read only for your position</span>';
   }
 
   function head(title, sub) {
     return '<div class="pane-head"><h2>' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + permTag(mod) + '<p class="toast' + (noteNo ? ' no' : '') + '" role="status">' + esc(note) + '</p>';
   }
+  const tag = (t, tone) => '<span class="tag ' + (tone || '') + '">' + esc(t) + '</span>';
+  const sourceTag = (s) => tag(SOURCES[s][0], SOURCES[s][1]);
+  const dis = (ok) => (ok ? '' : ' disabled');
+  const opt = (v, l, sel) => '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(l) + '</option>';
 
   // ---- Sections
   function dashboard() {
@@ -340,59 +415,151 @@
     return h;
   }
 
-  function calls() {
+  function hasConflict(pid, e) { const a = S.avail[pid]; return !!(a && e.month === 2 && a.conflict.includes(e.date)); }
+
+  function schedule() {
     const meId = V().me;
-    let h = head('Calls', 'The callboard for Now Boarding. Fill open slots, then mark who showed up.');
-    const markable = canWrite('calls');
-    S.calls.forEach((c) => {
-      h += '<div class="card call"><div class="call-head"><h3>' + esc(c.title) + '</h3><span class="mono muted" style="font-size:13px">' + esc(c.when) + ' · ' + esc(c.where) + '</span></div>';
-      h += '<p style="margin:0 0 6px">Rehearsing: ' + c.scenes.map(sceneLabel).map(esc).join(', ') + '</p>';
-      c.slots.forEach((sl) => {
-        const p = sl.who && person(sl.who);
-        const mine = meId && sl.who === meId;
-        let who = p ? esc(p.name) + (mine ? ' <span class="tag green">you</span>' : '') : '<span class="open">Open slot</span>';
-        let act = '';
-        if (!p) {
-          act = '<button class="btn sm" type="button" data-signup="' + c.id + ':' + sl.id + '">' + (meId ? 'Sign up' : 'Assign') + '</button>';
-        } else if (mine && (canWrite('calls') || canWrite('calls-self'))) {
-          act = '<button class="btn sm" type="button" data-withdraw="' + c.id + ':' + sl.id + '">Withdraw</button>';
-        } else {
-          act = '<div class="att">' + ['present', 'absent'].map((a) => '<button type="button" class="' + a + (sl.att === a ? ' on' : '') + '" data-att="' + c.id + ':' + sl.id + ':' + a + '"' + (markable ? '' : ' disabled') + '>' + (a === 'present' ? 'Here' : 'Absent') + '</button>').join('') + '</div>';
-        }
-        h += '<div class="slot"><span class="role">' + esc(sl.role) + '</span><span>' + who + '</span>' + act + '</div>';
+    const roll = canWrite('schedule');
+    let h = head('Schedule', 'Load-in through strike. Each entry is also its call sheet: who is called, open positions anyone can claim, and the roll on the day.');
+    S.schedule.forEach((e) => {
+      h += '<div class="card call"><div class="call-head"><h3>' + esc(e.label) + '</h3>' + (e.tech ? tag('Tech week', 'amber') : '') + '<span class="mono muted" style="font-size:13px">' + esc(e.day + ' · ' + e.time + ' · ' + e.place) + '</span></div>';
+      const bits = [];
+      if (e.scenes.length) bits.push('Working: ' + e.scenes.map(sceneLabel).map(esc).join(', '));
+      if (e.gear.length) bits.push('Gear out: ' + e.gear.map(esc).join(', '));
+      if (bits.length) h += '<p style="margin:0 0 6px;font-size:14px">' + bits.join(' · ') + '</p>';
+      e.called.forEach((pid) => {
+        const p = person(pid); const r = e.roll[pid] || 'pending'; const mine = meId === pid;
+        const warn = hasConflict(pid, e) ? ' ' + tag('has a conflict', 'amber') : '';
+        h += '<div class="slot"><span class="role">' + esc(p.role) + '</span><span>' + esc(p.name) + (mine ? ' ' + tag('you', 'green') : '') + warn + '</span><div class="att">' + ['present', 'late', 'absent'].map((a) => '<button type="button" class="' + a + (r === a ? ' on' : '') + '" data-roll="' + e.id + ':' + pid + ':' + a + '"' + dis(roll) + '>' + (a === 'present' ? 'Here' : a === 'late' ? 'Late' : 'Absent') + '</button>').join('') + '</div></div>';
+      });
+      e.open.forEach((o) => {
+        const p = o.who && person(o.who); const mine = meId && o.who === meId;
+        let act;
+        if (!p) act = '<button class="btn sm" type="button" data-claim="' + e.id + ':' + o.id + '">' + (meId ? 'Sign up' : 'Assign') + '</button>';
+        else if (mine) act = '<button class="btn sm" type="button" data-unclaim="' + e.id + ':' + o.id + '">Withdraw</button>';
+        else act = '<span></span>';
+        h += '<div class="slot"><span class="role">' + esc(o.role) + ' (open)</span><span>' + (p ? esc(p.name) + ' ' + tag('signed up', 'blue') + (mine ? ' ' + tag('you', 'green') : '') : '<span class="open">Open position</span>') + '</span>' + act + '</div>';
       });
       h += '</div>';
     });
     return h;
   }
 
-  function scenes() {
-    let h = head('Scenes', 'The one Act and Scene list every other section points to, with cast per scene.');
-    h += '<div class="rows">' + S.scenes.map((s) => '<div class="row"><span class="tag ' + (s.type === 'number' ? 'amber' : 'slate') + '">' + (s.type === 'number' ? 'Musical number' : 'Scene') + '</span><span class="grow"><strong>' + esc(s.num + '. ' + s.title) + '</strong><span class="sub">' + s.cast.map((id) => esc(person(id).name + ' (' + person(id).role + ')')).join(', ') + '</span></span><span class="mono faint" style="font-size:12px">' + S.cues.filter((q) => q.scene === s.id).length + ' cues</span></div>').join('') + '</div>';
-    return h;
-  }
-
-  function people() {
-    const show = V().contacts;
-    let h = head('People', show ? 'Cast, band and crew on this show, with contact details.' : 'Cast, band and crew on this show. Contact details are hidden from cast.');
-    [['cast', 'Cast'], ['band', 'Band'], ['crew', 'Crew']].forEach(([k, l]) => {
-      h += '<div class="section-label">' + l + '</div><div class="rows">' + S.people.filter((p) => p.kind === k).map((p) => '<div class="row"><span class="grow"><strong>' + esc(p.name) + '</strong><span class="sub">' + esc(p.role) + '</span></span><span class="mono muted" style="font-size:13px">' + (show ? esc(p.email) + ' · ' + esc(p.phone) : '<span class="faint">contact hidden</span>') + '</span></div>').join('') + '</div>';
-    });
-    return h;
-  }
-
-  function props() {
-    const w = canWrite('props');
-    let h = head('Props', 'Where each prop comes from, which scene needs it and whether it is in hand.');
-    const got = S.props.filter((p) => p.acquired).length;
-    h += '<p class="muted" style="margin:0 0 10px;font-size:14px">' + got + ' of ' + S.props.length + ' acquired</p>';
-    h += '<div class="rows">' + S.props.map((p) => {
-      const [lab, tone] = PROP_SOURCES[p.source];
-      return '<div class="row"><input type="checkbox" aria-label="Acquired: ' + esc(p.name) + '" data-acq="' + p.id + '"' + (p.acquired ? ' checked' : '') + (w ? '' : ' disabled') + '><span class="grow"><strong>' + esc(p.name) + '</strong><span class="sub">' + esc(sceneLabel(p.scene)) + (p.where ? ' · ' + esc(p.where) : '') + '</span></span><span class="tag ' + tone + '">' + lab + '</span>' + (p.acquired ? '<span class="tag green">Acquired</span>' : '<span class="tag">Not yet</span>') + '</div>';
-    }).join('') + '</div>';
-    if (w) {
-      h += '<form class="form" id="propform"><input type="text" id="pname" placeholder="New prop, e.g. Paper coffee cups" maxlength="60" aria-label="Prop name"><select id="psrc" aria-label="Source">' + Object.keys(PROP_SOURCES).map((k) => '<option value="' + k + '">' + PROP_SOURCES[k][0] + '</option>').join('') + '</select><select id="pscene" aria-label="Scene">' + S.scenes.map((s) => '<option value="' + s.id + '">' + esc(sceneLabel(s.id)) + '</option>').join('') + '</select><button class="btn primary" type="submit">Add prop</button></form>';
+  function availability() {
+    const me = V().me;
+    const who = me || availFor;
+    const editable = canWrite('availability') || who === me;
+    const a = S.avail[who] || (S.avail[who] = { conflict: [], free: [] });
+    let h = head('Availability', 'Belongs to a person, not a show, so it holds for every production. Tap a day to cycle: conflict, free, blank.');
+    if (!me) h += '<p style="margin:0 0 12px"><label class="mono muted" style="font-size:12px" for="availwho">PERSON </label><select id="availwho">' + S.people.map((p) => opt(p.id, p.name + ' · ' + p.role, p.id === who)).join('') + '</select></p>';
+    else h += '<p class="muted" style="margin:0 0 12px;font-size:14px">Your availability, ' + esc(person(who).name) + '.</p>';
+    const calls = S.schedule.filter((e) => e.month === 2 && e.called.includes(who)).map((e) => e.date);
+    h += '<h3 style="margin-bottom:8px">February</h3><div class="cal">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => '<span class="dow">' + d + '</span>').join('');
+    // Feb 1 is a Monday in this mock calendar.
+    h += '<span class="blank"></span>';
+    for (let d = 1; d <= 28; d++) {
+      const cls = [a.conflict.includes(d) ? 'conflict' : a.free.includes(d) ? 'free' : '', calls.includes(d) ? 'call' : ''].join(' ');
+      const lab = a.conflict.includes(d) ? 'conflict' : a.free.includes(d) ? 'free' : '';
+      h += '<button type="button" class="' + cls + '" data-day="' + d + '"' + dis(editable) + ' aria-label="Feb ' + d + (lab ? ', ' + lab : '') + (calls.includes(d) ? ', called' : '') + '">' + d + (lab ? '<small>' + lab + '</small>' : '') + '</button>';
     }
+    h += '</div><div class="legend"><span><i style="background:rgba(224,122,95,.3);border-color:#E07A5F"></i>Can\'t make it</span><span><i style="background:rgba(62,142,94,.3);border-color:#3E8E5E"></i>Checked and free</span><span><i style="box-shadow:inset 0 -3px 0 var(--signal)"></i>Called on the schedule</span></div>';
+    const clash = S.schedule.filter((e) => e.called.includes(who) && hasConflict(who, e));
+    h += clash.length ? '<p style="color:var(--accent);font-size:14px;margin:0 0 10px">Conflicts with ' + clash.map((e) => esc(e.label + ', ' + e.day)).join('; ') + '. The stage manager sees this on the call sheet.</p>' : '<p class="faint" style="font-size:14px;margin:0 0 10px">No conflicts with this person\'s calls.</p>';
+    if (editable) h += '<button class="btn" type="button" id="noconf">No conflicts for this show</button>';
+    return h;
+  }
+
+  function scenes() {
+    let h = head('Scenes', 'The one Act and Scene list every other section points to: characters, choreography, costumes, props and cues.');
+    h += '<div class="section-label">Act 1</div><div class="rows">' + S.scenes.map((s) => {
+      const chars = S.characters.filter((c) => c.scenes.includes(s.id));
+      return '<div class="row">' + tag(s.type === 'number' ? 'Musical number' : 'Scene', s.type === 'number' ? 'amber' : 'slate') + '<span class="grow"><strong>' + esc(s.num + '. ' + s.title) + '</strong><span class="sub">' + chars.map((c) => esc(c.name)).join(', ') + '</span></span><span class="mono faint" style="font-size:12px">' + S.cues.filter((q) => q.scene === s.id).length + ' cues</span></div>';
+    }).join('') + '</div>';
+    if (canWrite('scenes')) h += '<form class="form" id="sceneform"><select id="stype" aria-label="Type">' + opt('scene', 'Scene') + opt('number', 'Musical number') + '</select><input type="text" id="stitle" placeholder="Title, e.g. Bows" maxlength="50" aria-label="Scene title"><button class="btn primary" type="submit">Add to Act 1</button></form>';
+    return h;
+  }
+
+  function characters() {
+    const w = canWrite('characters');
+    let h = head('Characters', 'The roles in the show, ticked into the scenes they appear in. Actors are cast into these.');
+    h += '<div class="matrix"><table><thead><tr><th>Character</th><th>Played by</th>' + S.scenes.map((s) => '<th title="' + esc(s.title) + '">' + (s.type === 'number' ? '♪' : 'Sc') + ' ' + esc(s.num) + '</th>').join('') + '</tr></thead><tbody>';
+    S.characters.forEach((c) => {
+      h += '<tr><td><strong>' + esc(c.name) + '</strong></td><td>' + (w ? '<select data-castas="' + c.id + '" aria-label="Actor for ' + esc(c.name) + '">' + opt('', 'Not cast') + S.people.filter((p) => p.kind === 'actors').map((p) => opt(p.id, p.name, p.id === c.actor)).join('') + '</select>' : esc(c.actor ? person(c.actor).name : 'Not cast')) + '</td>' +
+        S.scenes.map((s) => '<td><input type="checkbox" data-inscene="' + c.id + ':' + s.id + '" aria-label="' + esc(c.name + ' in ' + s.title) + '"' + (c.scenes.includes(s.id) ? ' checked' : '') + dis(w) + '></td>').join('') + '</tr>';
+    });
+    h += '</tbody></table></div>';
+    return h;
+  }
+
+  function roster(kind) {
+    const show = V().contacts;
+    const w = canWrite(kind);
+    const titles = { crew: 'Crew', actors: 'Actors', musicians: 'Musicians', staff: 'Staff' };
+    const subs = {
+      crew: 'Company-wide roster with each person\'s position on this show, and named groups the schedule can call at once.',
+      actors: 'Company-wide roster. Each actor is cast into a character on this show.',
+      musicians: 'Company-wide roster. Electric instruments and monitor mixes feed the audio plot.',
+      staff: 'Company-wide roster. Director and Producer positions hold on every production.',
+    };
+    const list = S.people.filter((p) => p.kind === kind);
+    let h = head(titles[kind], subs[kind] + (show ? '' : ' Contact details are hidden from cast.'));
+    h += '<div class="rows">' + list.map((p) => {
+      let extra = '';
+      if (kind === 'actors') { const c = S.characters.find((x) => x.actor === p.id); extra = c ? 'as ' + c.name + ' · ' + p.cat : p.cat; }
+      if (kind === 'musicians') extra = p.section + (p.electric ? ' · electric' : '') + (p.monitor ? ' · monitor mix' : '');
+      if (kind === 'crew') extra = p.dept;
+      if (kind === 'staff') extra = p.area + (p.wide ? ' · whole company' : '');
+      return '<div class="row"><span class="grow"><strong>' + esc(p.name) + '</strong> <span class="muted">' + esc(p.role) + '</span><span class="sub">' + esc(extra) + ' · ' + p.shows + ' show' + (p.shows === 1 ? '' : 's') + ' with the company</span></span>' + p.groups.map((g) => tag(g, 'blue')).join(' ') +
+        '<span class="mono muted" style="font-size:12px">' + (show ? esc(p.email) + ' · ' + esc(p.phone) : '<span class="faint">contact hidden</span>') + '</span></div>';
+    }).join('') + '</div>';
+    if (w) h += '<form class="form" data-addperson="' + kind + '"><input type="text" id="newname" placeholder="Name, e.g. Alex J." maxlength="30" aria-label="Name"><input type="text" id="newrole" placeholder="Position on this show" maxlength="30" aria-label="Position"><button class="btn primary" type="submit">Add to roster</button></form>';
+    return h;
+  }
+
+  function choreography() {
+    const w = canWrite('choreography');
+    const k = S.choreo.find((c) => c.id === choreoSel) || S.choreo[0];
+    let h = head('Choreography', 'Blocking notes, reference video and a stage diagram, each tied to a scene. Click the floor to drop a numbered mark; click a mark to remove it.');
+    h += '<div class="filters">' + S.choreo.map((c) => '<button type="button" data-choreo="' + c.id + '" aria-pressed="' + (c.id === k.id) + '">' + esc(c.title) + '</button>').join('') + '</div>';
+    h += '<div class="card"><h3>' + esc(k.title) + '</h3><p>' + esc(sceneLabel(k.scene)) + ' · ' + esc(k.video) + ' (not included in the demo)</p><p style="color:var(--text)">' + esc(k.notes) + '</p></div>';
+    h += '<div class="stage' + (w ? '' : ' ro') + '" id="stage" role="img" aria-label="Stage diagram with ' + k.marks.length + ' marks"><span class="lbl" style="left:8px">SR</span><span class="lbl" style="right:8px">SL</span>' +
+      k.marks.map((m, i) => '<button type="button" class="mk" data-mark="' + i + '" style="left:' + m.x + '%;top:' + m.y + '%" aria-label="Mark ' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '<div class="apron">AUDIENCE</div></div>';
+    return h;
+  }
+
+  function sourceList(kind) {
+    const w = canWrite(kind);
+    const items = kind === 'props' ? S.props : S.costumes;
+    const srcs = kind === 'props' ? ['inventory', 'buy', 'build', 'bring_in'] : ['inventory', 'buy', 'bring_in'];
+    const got = items.filter((p) => p.acquired).length;
+    let h = head(kind === 'props' ? 'Props' : 'Costumes', kind === 'props' ? 'Where each prop comes from, which scene needs it and whether it is in hand.' : 'Each costume is tied to an actor and a scene, tracked from source to acquired.');
+    h += '<p class="muted" style="margin:0 0 10px;font-size:14px">' + got + ' of ' + items.length + ' acquired</p>';
+    h += '<div class="rows">' + items.map((p) => '<div class="row"><input type="checkbox" aria-label="Acquired: ' + esc(p.name) + '" data-acq="' + kind + ':' + p.id + '"' + (p.acquired ? ' checked' : '') + dis(w) + '><span class="grow"><strong>' + esc(p.name) + '</strong><span class="sub">' + (p.actor ? esc(person(p.actor).name) + ' · ' : '') + esc(sceneLabel(p.scene)) + (p.where ? ' · ' + esc(p.where) : '') + '</span></span>' + sourceTag(p.source) + (p.acquired ? tag('Acquired', 'green') : tag('Not yet')) + '</div>').join('') + '</div>';
+    if (w) {
+      h += '<form class="form" data-additem="' + kind + '"><input type="text" id="iname" placeholder="' + (kind === 'props' ? 'New prop, e.g. Paper coffee cups' : 'New costume, e.g. Pilot jacket') + '" maxlength="60" aria-label="Name"><select id="isrc" aria-label="Source">' + srcs.map((k) => opt(k, SOURCES[k][0])).join('') + '</select>' +
+        (kind === 'costumes' ? '<select id="iactor" aria-label="Actor">' + S.people.filter((p) => p.kind === 'actors').map((p) => opt(p.id, p.name)).join('') + '</select>' : '') +
+        '<select id="iscene" aria-label="Scene">' + S.scenes.map((s) => opt(s.id, sceneLabel(s.id))).join('') + '</select><button class="btn primary" type="submit">Add</button></form>';
+    }
+    return h;
+  }
+
+  function audio() {
+    const w = canWrite('audio');
+    const cast = S.people.filter((p) => p.kind === 'actors');
+    const band = S.people.filter((p) => p.kind === 'musicians');
+    const miced = cast.filter((p) => p.miced).sort((a, b) => CAST_ORDER.indexOf(a.cat) - CAST_ORDER.indexOf(b.cat) || a.name.localeCompare(b.name));
+    const rows = [];
+    miced.forEach((p) => { const c = S.characters.find((x) => x.actor === p.id); rows.push(['Mic', p.name + (c ? ' · ' + c.name : ''), 'green']); });
+    band.filter((p) => p.electric).forEach((p) => rows.push(['DI', p.name + ' · ' + p.role, 'amber']));
+    band.filter((p) => !p.electric).forEach((p) => rows.push(['Mic', p.name + ' · ' + p.role + ' (instrument)', 'green']));
+    rows.push(['Playback', 'QLab left', 'blue']); rows.push(['Playback', 'QLab right', 'blue']);
+    let h = head('Audio', 'The channel plot builds itself from who is miced in the cast and band.');
+    h += '<div class="section-label">Who is miced</div><div class="rows">' + cast.map((p) => '<label class="row" style="cursor:' + (w ? 'pointer' : 'default') + '"><input type="checkbox" data-mic="' + p.id + '"' + (p.miced ? ' checked' : '') + dis(w) + '><span class="grow"><strong>' + esc(p.name) + '</strong><span class="sub">' + esc(p.role) + ' · ' + esc(p.cat) + '</span></span></label>').join('') + '</div>';
+    h += '<div class="section-label">Channel plot · ' + rows.length + ' channels</div><div class="rows">' + rows.map((r, i) => '<div class="row ch"><span class="n">CH ' + String(i + 1).padStart(2, '0') + '</span><span class="tag t ' + r[2] + '">' + r[0] + '</span><span>' + esc(r[1]) + '</span><span></span></div>').join('') + '</div>';
+    const mons = band.filter((p) => p.monitor);
+    if (mons.length) h += '<div class="section-label">Monitor mixes</div><div class="rows">' + mons.map((p, i) => '<div class="row"><span class="mono faint">MIX ' + (i + 1) + '</span><span>' + esc(p.name + ' · ' + p.role) + '</span></div>').join('') + '</div>';
+    const packs = S.inventory.find((x) => x.id === 'i2');
+    h += '<p class="faint" style="font-size:13px;margin:10px 0 0">' + miced.length + ' wireless packs needed. Inventory has Now Boarding down for ' + packs.use.nb + '.</p>';
     return h;
   }
 
@@ -400,41 +567,34 @@
     const a = S.shows.find((s) => s.id === 'nb'), b = S.shows.find((s) => s.id === 'lk');
     const overlap = a.techRange[0] <= b.techRange[1] && b.techRange[0] <= a.techRange[1];
     const avail = it.total - it.broken;
-    if (overlap && it.use.nb > 0 && it.use.lk > 0 && it.use.nb + it.use.lk > avail) {
-      return 'CONFLICT: ' + a.title + ' and ' + b.title + ' tech weeks overlap, need ' + (it.use.nb + it.use.lk) + ', only ' + avail + ' in stock';
-    }
+    if (overlap && it.use.nb > 0 && it.use.lk > 0 && it.use.nb + it.use.lk > avail) return 'CONFLICT: ' + a.title + ' and ' + b.title + ' tech weeks overlap, need ' + (it.use.nb + it.use.lk) + ', only ' + avail + ' in stock';
     return '';
   }
 
   function inventory() {
     const w = canWrite('inventory');
-    let h = head('Inventory', 'Company stock shared by every show. Now Boarding and The Lantern Keeper have overlapping tech weeks.');
+    let h = head('Inventory', 'Company stock shared by every show, with broken and repaired units. Now Boarding and The Lantern Keeper have overlapping tech weeks.');
     h += '<div class="rows">' + S.inventory.map((it) => {
       const c = conflictsFor(it);
       return '<div class="row" style="' + (c ? 'border-color:var(--accent)' : '') + '"><span class="grow"><strong>' + esc(it.name) + '</strong><span class="sub">' + esc(it.asset) + ' · ' + esc(it.cat) + ' · ' + it.total + ' total' + (it.broken ? ', ' + it.broken + ' broken' : '') + ' · Lantern Keeper uses ' + it.use.lk + '</span></span>' +
-        '<span class="qty"><span class="faint">Now Boarding</span><button type="button" data-qty="' + it.id + ':-1" aria-label="One fewer for Now Boarding"' + (w && it.use.nb > 0 ? '' : ' disabled') + '>−</button><span>' + it.use.nb + '</span><button type="button" data-qty="' + it.id + ':1" aria-label="One more for Now Boarding"' + (w ? '' : ' disabled') + '>+</button></span>' +
-        (it.broken ? '<button class="btn sm" type="button" data-repair="' + it.id + '"' + (w ? '' : ' disabled') + '>Mark one repaired</button>' : '') +
+        '<span class="qty"><span class="faint">Now Boarding</span><button type="button" data-qty="' + it.id + ':-1" aria-label="One fewer for Now Boarding"' + dis(w && it.use.nb > 0) + '>−</button><span>' + it.use.nb + '</span><button type="button" data-qty="' + it.id + ':1" aria-label="One more for Now Boarding"' + dis(w) + '>+</button></span>' +
+        (it.broken ? '<button class="btn sm" type="button" data-repair="' + it.id + '"' + dis(w) + '>Mark one repaired</button>' : '') +
         (c ? '<div class="conflict">' + esc(c) + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     if (w) h += '<p class="faint" style="font-size:13px;margin:10px 0 0">Try it: give Now Boarding more of something, or repair a broken unit, and watch the conflict check.</p>';
     return h;
   }
 
-  function audio() {
-    const w = canWrite('audio');
-    const cast = S.people.filter((p) => p.kind === 'cast');
-    const band = S.people.filter((p) => p.kind === 'band');
-    const miced = cast.filter((p) => p.miced).sort((a, b) => CAST_ORDER.indexOf(a.cat) - CAST_ORDER.indexOf(b.cat) || a.name.localeCompare(b.name));
-    const rows = [];
-    miced.forEach((p) => rows.push(['Mic', p.name + ' · ' + p.role, 'green']));
-    band.filter((p) => p.electric).forEach((p) => rows.push(['DI', p.name + ' · ' + p.role, 'amber']));
-    band.filter((p) => !p.electric).forEach((p) => rows.push(['Mic', p.name + ' · ' + p.role + ' (instrument)', 'green']));
-    rows.push(['Playback', 'QLab left', 'blue']); rows.push(['Playback', 'QLab right', 'blue']);
-    let h = head('Audio', 'The channel plot builds itself from who is miced in the cast and band.');
-    h += '<div class="section-label">Who is miced</div><div class="rows">' + cast.map((p) => '<label class="row" style="cursor:' + (w ? 'pointer' : 'default') + '"><input type="checkbox" data-mic="' + p.id + '"' + (p.miced ? ' checked' : '') + (w ? '' : ' disabled') + '><span class="grow"><strong>' + esc(p.name) + '</strong><span class="sub">' + esc(p.role) + ' · ' + esc(p.cat) + '</span></span></label>').join('') + '</div>';
-    h += '<div class="section-label">Channel plot · ' + rows.length + ' channels</div><div class="rows">' + rows.map((r, i) => '<div class="row ch"><span class="n">CH ' + String(i + 1).padStart(2, '0') + '</span><span class="tag t ' + r[2] + '">' + r[0] + '</span><span>' + esc(r[1]) + '</span><span></span></div>').join('') + '</div>';
-    const packs = S.inventory.find((x) => x.id === 'i2');
-    h += '<p class="faint" style="font-size:13px;margin:10px 0 0">' + miced.length + ' wireless packs needed. Inventory has Now Boarding down for ' + packs.use.nb + '.</p>';
+  function set() {
+    const w = canWrite('set');
+    const STAT = { 'not started': '', building: 'amber', built: 'green' };
+    let h = head('Set', 'The build list. Each piece is made of inventory components, so building it counts against the stock.');
+    h += '<div class="rows">' + S.setPieces.map((p) => '<div class="row"><span class="grow"><strong>' + esc(p.name) + '</strong><span class="sub">' + esc(sceneLabel(p.scene)) + ' · ' + (p.parts.length ? p.parts.map(([id, n]) => n + ' × ' + esc(S.inventory.find((i) => i.id === id).name)).join(', ') : 'No stock components yet') + '</span></span>' +
+      (w ? '<select data-setstat="' + p.id + '" aria-label="Status of ' + esc(p.name) + '">' + Object.keys(STAT).map((k) => opt(k, k[0].toUpperCase() + k.slice(1), k === p.status)).join('') + '</select>' : tag(p.status[0].toUpperCase() + p.status.slice(1), STAT[p.status])) + '</div>').join('') + '</div>';
+    const need = {};
+    S.setPieces.forEach((p) => p.parts.forEach(([id, n]) => { need[id] = (need[id] || 0) + n; }));
+    h += '<div class="section-label">Stock the build pulls</div><div class="rows">' + Object.keys(need).map((id) => { const it = S.inventory.find((i) => i.id === id); return '<div class="row"><span class="grow">' + esc(it.name) + '</span><span class="mono">' + need[id] + ' needed · ' + it.use.nb + ' pulled for Now Boarding</span></div>'; }).join('') + '</div>';
+    if (w) h += '<form class="form" id="setform"><input type="text" id="sname" placeholder="New piece, e.g. Baggage claim carousel" maxlength="50" aria-label="Piece name"><select id="sscene" aria-label="Scene">' + S.scenes.map((s) => opt(s.id, sceneLabel(s.id))).join('') + '</select><label class="mono muted" style="font-size:12px"><input type="checkbox" id="splat"> uses 1 platform (top + 4 legs)</label><button class="btn primary" type="submit">Add piece</button></form>';
     return h;
   }
 
@@ -450,11 +610,11 @@
     h += '<div class="rows">';
     S.cues.forEach((q) => {
       if (q.scene !== last) { h += '<div class="section-label">' + esc(sceneLabel(q.scene)) + '</div>'; last = q.scene; }
-      h += '<div class="row cue"><span class="code">' + esc(q.dept + ' ' + q.num) + '</span><span>' + esc(q.what) + '</span><span class="tag">' + CUE_DEPTS[q.dept] + '</span></div>';
+      h += '<div class="row cue"><span class="code">' + esc(q.dept + ' ' + q.num) + '</span><span>' + esc(q.what) + '</span>' + tag(CUE_DEPTS[q.dept]) + '</div>';
     });
     h += '</div>';
     if (w) {
-      h += '<form class="form" id="cueform"><select id="cdept" aria-label="Department">' + Object.keys(CUE_DEPTS).map((d) => '<option value="' + d + '">' + d + ' · ' + CUE_DEPTS[d] + '</option>').join('') + '</select><input type="text" id="cnum" style="flex:0 0 80px;min-width:80px" aria-label="Cue number" value="' + nextNum('LX') + '"><input type="text" id="cwhat" placeholder="What happens, e.g. Bows look" maxlength="60" aria-label="Cue description"><select id="cscene" aria-label="Scene">' + S.scenes.map((s) => '<option value="' + s.id + '"' + (s.id === 's4' ? ' selected' : '') + '>' + esc(sceneLabel(s.id)) + '</option>').join('') + '</select><button class="btn primary" type="submit">Add cue</button><span class="warn" id="cwarn"></span></form>';
+      h += '<form class="form" id="cueform"><select id="cdept" aria-label="Department">' + Object.keys(CUE_DEPTS).map((d) => opt(d, d + ' · ' + CUE_DEPTS[d])).join('') + '</select><input type="text" id="cnum" style="flex:0 0 80px;min-width:80px" aria-label="Cue number" value="' + nextNum('LX') + '"><input type="text" id="cwhat" placeholder="What happens, e.g. Bows look" maxlength="60" aria-label="Cue description"><select id="cscene" aria-label="Scene">' + S.scenes.map((s) => opt(s.id, sceneLabel(s.id), s.id === S.scenes[S.scenes.length - 1].id)).join('') + '</select><button class="btn primary" type="submit">Add cue</button><span class="warn" id="cwarn"></span></form>';
     }
     h += '<div style="margin-top:14px"><button class="btn" type="button" id="csvbtn">' + (showCsv ? 'Hide CSV' : 'Export CSV') + '</button></div>';
     if (showCsv) {
@@ -464,55 +624,128 @@
     return h;
   }
 
-  const RENDER = { dashboard, calls, scenes, people, props, inventory, audio, runofshow };
+  function script() {
+    const w = canWrite('script');
+    const sc = S.script;
+    let h = head('Script', 'The show\'s PDF, with cues placed where they fall on the page. Pick a cue, click the page to place it, click a mark to remove it.');
+    h += '<div class="filters">' + sc.versions.map(([k, l, d]) => '<button type="button" data-sver="' + k + '" aria-pressed="' + (k === sc.version) + '">' + esc(l) + ' · ' + d + '</button>').join('') + '</div>';
+    const showMarks = sc.version === 'cues';
+    if (w && showMarks) h += '<p style="margin:0 0 10px"><label class="mono muted" style="font-size:12px" for="placecue">CUE TO PLACE </label><select id="placecue">' + S.cues.map((q) => opt(q.id, q.dept + ' ' + q.num + ' · ' + q.what, q.id === cueToPlace)).join('') + '</select></p>';
+    const lines = [['sh', 'Scene 1. The terminal at dawn.'], ['sd', '(Preshow: terminal announcements and rolling cases.)'], ['', 'HOST: Good evening, travelers, and welcome to Gate 9.'], ['', 'HOST: Every flight tonight leaves on time. Probably.'], ['sh', 'Scene 2. Boarding.'], ['sd', '(The board flips to BOARDING. The gate lights come up.)'], ['', 'AGENT: Now boarding all passengers with a song in their heart.'], ['', 'TRAVELER: Is that a group number?'], ['', 'AGENT: It is tonight.']];
+    h += '<div class="page' + (w && showMarks ? '' : ' ro') + '" id="page">' + lines.map(([c, t]) => '<p class="' + c + '">' + esc(t) + '</p>').join('') +
+      (showMarks ? sc.marks.map((m, i) => '<button type="button" class="cm" data-cm="' + i + '" style="left:' + m.x + '%;top:' + m.y + '%">' + esc(cueCode(m.cue)) + '</button>').join('') : '') +
+      (sc.version === 'blocking' ? '<button type="button" class="cm" style="left:80%;top:48%;background:#9DB4C2">X DSL</button>' : '') + '<span class="pn">p. 1</span></div>';
+    h += '<div style="margin-top:12px"><button class="btn" type="button" id="exportpdf"' + dis(showMarks) + '>Export annotated copy</button></div>';
+    return h;
+  }
+
+  function links() {
+    const w = canWrite('links');
+    let h = head('Links', 'The off-site pages a show runs on, grouped so everyone finds them fast. Addresses here are placeholders.');
+    const cats = LINK_CATS.filter((c) => S.links.some((l) => l.cat === c));
+    cats.forEach((c) => {
+      h += '<div class="section-label">' + esc(c) + '</div><div class="rows">' + S.links.filter((l) => l.cat === c).map((l) => '<div class="row"><span class="grow"><strong>' + esc(l.label) + '</strong><span class="sub">For ' + esc(l.audience) + '</span></span><span class="mono faint" style="font-size:12px">' + esc(l.url) + '</span></div>').join('') + '</div>';
+    });
+    if (w) h += '<form class="form" id="linkform"><select id="lcat" aria-label="Category">' + LINK_CATS.map((c) => opt(c, c)).join('') + '</select><input type="text" id="llabel" placeholder="Label, e.g. Ticket comp request" maxlength="40" aria-label="Link label"><input type="text" id="laud" placeholder="Who it is for" maxlength="30" aria-label="Audience" style="flex:0 1 160px"><button class="btn primary" type="submit">Add link</button></form>';
+    return h;
+  }
+
+  function settings() {
+    const w = canWrite('settings');
+    const st = S.settings;
+    let h = head('Settings', 'The company\'s vocabulary. Every picker in the app reads these lists. Admins only.');
+    h += '<div class="grid">';
+    h += '<div class="card"><h3>Invite code</h3><p>New members join with this code.</p><p class="mono" style="font-size:18px;color:var(--text);margin:8px 0">' + esc(st.code) + '</p><button class="btn sm" type="button" id="rotate"' + dis(w) + '>Issue a new code</button></div>';
+    h += '<div class="card"><h3>Time zone</h3><p class="mono" style="color:var(--text)">' + esc(st.tz) + '</p><p>Calls, reminders and calendar feeds use it.</p></div>';
+    h += '<div class="card"><h3>Cast types</h3><p style="color:var(--text)">' + st.castTypes.map(esc).join(' · ') + '</p><p>Order sets the mic plot order.</p></div>';
+    h += '</div>';
+    h += '<div class="section-label">Places</div><div class="rows">' + st.places.map(([n, a]) => '<div class="row"><span class="grow"><strong>' + esc(n) + '</strong><span class="sub">' + esc(a) + '</span></span></div>').join('') + '</div>';
+    h += '<div class="section-label">Storage locations</div><div class="rows"><div class="row">' + st.locations.map((l) => tag(l)).join(' ') + '</div></div>';
+    h += '<div class="section-label">Departments</div><div class="rows">' + st.departments.map(([n, cue, stock], i) => '<div class="row"><span class="grow"><strong>' + esc(n) + '</strong><span class="sub">' + (cue ? 'Cues read "' + esc(cue) + ' 12"' : 'Does not call cues') + '</span></span><label class="mono muted" style="font-size:12px"><input type="checkbox" data-stock="' + i + '"' + (stock ? ' checked' : '') + dis(w) + '> keeps stock</label></div>').join('') + '</div>';
+    return h;
+  }
+
+  const RENDER = {
+    dashboard, schedule, availability, scenes, characters,
+    crew: () => roster('crew'), actors: () => roster('actors'), musicians: () => roster('musicians'), staff: () => roster('staff'),
+    choreography, costumes: () => sourceList('costumes'), props: () => sourceList('props'), audio, inventory, set, runofshow, script, links, settings,
+  };
 
   function render() {
+    if (!V().sees(mod)) mod = 'dashboard';
     renderNav();
-    if (!V().sees(mod)) {
-      $('pane').innerHTML = '<div class="pane-head"><h2>' + MODULES.find((m) => m.id === mod).label + '</h2></div><div class="stub" style="margin-top:16px"><strong>Not shown to cast</strong>Cast see their scenes, their calls and who is on the show. Staff sections like this one stay with the crew.</div>';
-    } else {
-      $('pane').innerHTML = RENDER[mod]();
-    }
+    $('pane').innerHTML = RENDER[mod]();
     note = ''; noteNo = false;
   }
 
   // ---- Events
-  $('nav').addEventListener('click', (e) => { const b = e.target.closest('[data-mod]'); if (!b) return; mod = b.dataset.mod; showCsv = false; render(); });
+  $('nav').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mod]'); if (!b) return;
+    const m = b.dataset.mod;
+    if (!V().sees(m)) { mod = 'dashboard'; say((MODULES.find((x) => x[0] === m)[1]) + ' is not shown to cast. Cast see the schedule, their scenes and who is on the show.', true); render(); return; }
+    mod = m; showCsv = false; render();
+  });
   $('viewas').addEventListener('change', (e) => { view = e.target.value; say('Now signed in as ' + V().label + '.'); render(); });
-  $('reset').addEventListener('click', () => { S = seed(); filter = 'all'; showCsv = false; say('Demo reset.'); render(); });
+  $('reset').addEventListener('click', () => { S = seed(); filter = 'all'; showCsv = false; choreoSel = 'k1'; cueToPlace = 'q8'; say('Demo reset.'); render(); });
 
   $('pane').addEventListener('click', (e) => {
     const t = e.target;
     const f = t.closest('[data-filter]');
     if (f) { filter = f.dataset.filter; render(); return; }
     const sh = t.closest('[data-show]');
-    if (sh) {
-      if (sh.dataset.show === 'nb') { mod = 'calls'; say('Opened Now Boarding.'); }
-      else say('Only Now Boarding is filled in for this demo.');
+    if (sh) { if (sh.dataset.show === 'nb') { mod = 'schedule'; say('Opened Now Boarding.'); } else say('Only Now Boarding is filled in for this demo.'); render(); return; }
+    const rl = t.closest('[data-roll]');
+    if (rl && !rl.disabled) {
+      const [eid, pid, a] = rl.dataset.roll.split(':'); const ev = S.schedule.find((x) => x.id === eid);
+      ev.roll[pid] = ev.roll[pid] === a ? 'pending' : a;
+      say(person(pid).name + ' marked ' + (ev.roll[pid] === 'pending' ? 'not yet checked' : ev.roll[pid] === 'present' ? 'here' : ev.roll[pid]) + ' for ' + ev.label + '.'); render(); return;
+    }
+    const cl = t.closest('[data-claim]');
+    if (cl) {
+      const [eid, oid] = cl.dataset.claim.split(':'); const ev = S.schedule.find((x) => x.id === eid); const o = ev.open.find((x) => x.id === oid); const me = V().me;
+      if (!me) { const pick = S.people.find((p) => p.kind === 'crew' && !ev.called.includes(p.id) && !ev.open.some((x) => x.who === p.id)); if (pick) { o.who = pick.id; say(pick.name + ' assigned to ' + o.role + '.'); } else say('Everyone on the crew is already on this call.', true); }
+      else if (ev.called.includes(me) || ev.open.some((x) => x.who === me)) say('You are already on this call.', true);
+      else { o.who = me; say('You signed up for ' + o.role + ' at ' + ev.label + '.'); }
       render(); return;
     }
-    const at = t.closest('[data-att]');
-    if (at && !at.disabled) {
-      const [cid, sid, a] = at.dataset.att.split(':');
-      const sl = S.calls.find((c) => c.id === cid).slots.find((s) => s.id === sid);
-      sl.att = sl.att === a ? 'pending' : a;
-      say(person(sl.who).name + ' marked ' + (sl.att === 'pending' ? 'not yet checked' : sl.att === 'present' ? 'here' : 'absent') + '.');
+    const uc = t.closest('[data-unclaim]');
+    if (uc) { const [eid, oid] = uc.dataset.unclaim.split(':'); const o = S.schedule.find((x) => x.id === eid).open.find((x) => x.id === oid); o.who = null; say('You withdrew from ' + o.role + '.'); render(); return; }
+    const day = t.closest('[data-day]');
+    if (day && !day.disabled) {
+      const who = V().me || availFor; const a = S.avail[who]; const d = Number(day.dataset.day);
+      if (a.conflict.includes(d)) { a.conflict = a.conflict.filter((x) => x !== d); a.free.push(d); say('Feb ' + d + ': checked and free.'); }
+      else if (a.free.includes(d)) { a.free = a.free.filter((x) => x !== d); say('Feb ' + d + ': cleared.'); }
+      else { a.conflict.push(d); say('Feb ' + d + ': marked as a conflict.'); }
       render(); return;
     }
-    const su = t.closest('[data-signup]');
-    if (su) {
-      const [cid, sid] = su.dataset.signup.split(':');
-      const call = S.calls.find((c) => c.id === cid);
-      const sl = call.slots.find((s) => s.id === sid);
-      const me = V().me;
-      if (!me) { const pick = S.people.find((p) => p.kind === 'crew' && !call.slots.some((x) => x.who === p.id)); if (pick) { sl.who = pick.id; say(pick.name + ' assigned to ' + sl.role + '.'); } else say('Everyone on the crew is already on this call.'); }
-      else if (view === 'cast') refuse('the callboard');
-      else if (call.slots.some((x) => x.who === me)) say('You are already on this call.', true);
-      else { sl.who = me; say('You signed up for ' + sl.role + ' at ' + call.title + '.'); }
-      render(); return;
+    if (t.id === 'noconf') {
+      const who = V().me || availFor; const a = S.avail[who];
+      const days = S.schedule.filter((x) => x.month === 2 && x.called.includes(who)).map((x) => x.date);
+      a.conflict = a.conflict.filter((d) => !days.includes(d)); days.forEach((d) => { if (!a.free.includes(d)) a.free.push(d); });
+      say('Marked free for every Now Boarding call.'); render(); return;
     }
-    const wd = t.closest('[data-withdraw]');
-    if (wd) { const [cid, sid] = wd.dataset.withdraw.split(':'); const sl = S.calls.find((c) => c.id === cid).slots.find((s) => s.id === sid); sl.who = null; sl.att = 'pending'; say('You withdrew from ' + sl.role + '.'); render(); return; }
+    const ch = t.closest('[data-choreo]');
+    if (ch) { choreoSel = ch.dataset.choreo; render(); return; }
+    const mk = t.closest('[data-mark]');
+    if (mk) { if (!canWrite('choreography')) { refuse('choreography'); render(); return; } const k = S.choreo.find((c) => c.id === choreoSel); k.marks.splice(Number(mk.dataset.mark), 1); say('Mark removed. The rest renumber.'); render(); return; }
+    const stage = t.closest('#stage');
+    if (stage && canWrite('choreography')) {
+      const r = stage.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) / r.width * 100), y = Math.round((e.clientY - r.top) / r.height * 100);
+      if (y > 86) return;
+      const k = S.choreo.find((c) => c.id === choreoSel); k.marks.push({ x, y }); say('Mark ' + k.marks.length + ' placed.'); render(); return;
+    }
+    const sv = t.closest('[data-sver]');
+    if (sv) { S.script.version = sv.dataset.sver; say('Showing ' + S.script.versions.find((v) => v[0] === sv.dataset.sver)[1] + '.'); render(); return; }
+    const cm = t.closest('[data-cm]');
+    if (cm) { if (!canWrite('script')) { refuse('the script'); render(); return; } const m = S.script.marks.splice(Number(cm.dataset.cm), 1)[0]; say(cueCode(m.cue) + ' removed from the page.'); render(); return; }
+    const page = t.closest('#page');
+    if (page && !page.classList.contains('ro')) {
+      const r = page.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) / r.width * 100), y = Math.round((e.clientY - r.top) / r.height * 100);
+      if (S.script.marks.some((m) => m.cue === cueToPlace)) { say(cueCode(cueToPlace) + ' is already on the page. Click it to remove it first.', true); render(); return; }
+      S.script.marks.push({ cue: cueToPlace, x, y }); say(cueCode(cueToPlace) + ' placed on page 1.'); render(); return;
+    }
+    if (t.id === 'exportpdf') { say('In the real app this downloads a PDF with ' + S.script.marks.length + ' cue marks printed on the pages. The demo makes no file.'); render(); return; }
+    if (t.id === 'rotate') { S.settings.code = 'DEMO-' + (1000 + Math.floor(Math.random() * 9000)); say('New code issued. Anyone holding the old code can no longer join.'); render(); return; }
     const q = t.closest('[data-qty]');
     if (q && !q.disabled) { const [id, d] = q.dataset.qty.split(':'); const it = S.inventory.find((x) => x.id === id); it.use.nb = Math.max(0, it.use.nb + Number(d)); say('Now Boarding now uses ' + it.use.nb + ' × ' + it.name + '.'); render(); return; }
     const rp = t.closest('[data-repair]');
@@ -525,31 +758,55 @@
   $('pane').addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.acq) {
-      if (!canWrite('props')) { refuse('props'); render(); return; }
-      const p = S.props.find((x) => x.id === t.dataset.acq); p.acquired = t.checked; say(p.name + (p.acquired ? ' marked acquired.' : ' marked not yet acquired.')); render(); return;
+      const [kind, id] = t.dataset.acq.split(':');
+      if (!canWrite(kind)) { refuse(kind); render(); return; }
+      const p = (kind === 'props' ? S.props : S.costumes).find((x) => x.id === id); p.acquired = t.checked; say(p.name + (p.acquired ? ' marked acquired.' : ' marked not yet acquired.')); render(); return;
     }
-    if (t.dataset.mic) {
-      if (!canWrite('audio')) { refuse('the audio plot'); render(); return; }
-      const p = person(t.dataset.mic); p.miced = t.checked; say(p.name + (p.miced ? ' now has a mic. The plot rebuilt.' : ' no longer has a mic. The plot rebuilt.')); render(); return;
-    }
+    if (t.dataset.mic) { const p = person(t.dataset.mic); p.miced = t.checked; say(p.name + (p.miced ? ' now has a mic. The plot rebuilt.' : ' no longer has a mic. The plot rebuilt.')); render(); return; }
+    if (t.dataset.inscene) { const [cid, sid] = t.dataset.inscene.split(':'); const c = S.characters.find((x) => x.id === cid); c.scenes = t.checked ? c.scenes.concat(sid) : c.scenes.filter((x) => x !== sid); say(c.name + (t.checked ? ' added to ' : ' taken out of ') + scene(sid).title + '.'); render(); return; }
+    if (t.dataset.castas !== undefined) { const c = S.characters.find((x) => x.id === t.dataset.castas); c.actor = t.value || null; say(c.name + (c.actor ? ' is now played by ' + person(c.actor).name + '.' : ' is not cast.')); render(); return; }
+    if (t.dataset.setstat) { const p = S.setPieces.find((x) => x.id === t.dataset.setstat); p.status = t.value; say(p.name + ': ' + t.value + '.'); render(); return; }
+    if (t.dataset.stock !== undefined) { const d = S.settings.departments[Number(t.dataset.stock)]; d[2] = t.checked; say(d[0] + (t.checked ? ' keeps stock.' : ' no longer keeps stock.')); render(); return; }
+    if (t.id === 'availwho') { availFor = t.value; render(); return; }
+    if (t.id === 'placecue') { cueToPlace = t.value; return; }
     if (t.id === 'cdept') { $('cnum').value = nextNum(t.value); $('cwarn').textContent = ''; }
   });
 
   $('pane').addEventListener('submit', (e) => {
     e.preventDefault();
-    if (e.target.id === 'propform') {
-      const name = $('pname').value.trim();
-      if (!name) { $('pname').focus(); return; }
-      S.props.push({ id: 'r' + Date.now(), name, source: $('psrc').value, scene: $('pscene').value, acquired: false, where: '' });
-      say('Added ' + name + '.'); render(); return;
+    const f = e.target;
+    if (f.dataset.addperson) {
+      const name = $('newname').value.trim(), role = $('newrole').value.trim();
+      if (!name || !role) return;
+      const kind = f.dataset.addperson;
+      S.people.push({ id: 'x' + Date.now(), kind, name, role, cat: 'Ensemble', miced: false, section: 'Rhythm', electric: false, monitor: false, dept: 'Stage Management', area: 'Production', wide: false, groups: [], email: 'new@example.org', phone: '555-0199', shows: 1 });
+      say('Added ' + name + ' to the ' + kind + ' roster.'); render(); return;
     }
-    if (e.target.id === 'cueform') {
+    if (f.dataset.additem) {
+      const name = $('iname').value.trim(); if (!name) return;
+      const kind = f.dataset.additem; const item = { id: 'n' + Date.now(), name, source: $('isrc').value, scene: $('iscene').value, acquired: false, where: '' };
+      if (kind === 'costumes') item.actor = $('iactor').value;
+      (kind === 'props' ? S.props : S.costumes).push(item); say('Added ' + name + '.'); render(); return;
+    }
+    if (f.id === 'sceneform') {
+      const title = $('stitle').value.trim(); if (!title) return;
+      S.scenes.push({ id: 'sc' + Date.now(), type: $('stype').value, act: 1, num: String(S.scenes.length + 1), title }); say('Added ' + title + '. Every section that picks a scene now offers it.'); render(); return;
+    }
+    if (f.id === 'setform') {
+      const name = $('sname').value.trim(); if (!name) return;
+      S.setPieces.push({ id: 'p' + Date.now(), name, scene: $('sscene').value, status: 'not started', parts: $('splat').checked ? [['i5', 1], ['i6', 4]] : [] }); say('Added ' + name + ' to the build list.'); render(); return;
+    }
+    if (f.id === 'linkform') {
+      const label = $('llabel').value.trim(); if (!label) return;
+      S.links.push({ id: 'l' + Date.now(), cat: $('lcat').value, label, audience: $('laud').value.trim() || 'Everyone', url: 'forms.example.org/new' }); say('Added ' + label + '.'); render(); return;
+    }
+    if (f.id === 'cueform') {
       const dept = $('cdept').value, num = $('cnum').value.trim(), what = $('cwhat').value.trim(), sc = $('cscene').value;
       if (!num || !what) { $('cwarn').textContent = 'Give the cue a number and a description.'; return; }
       if (S.cues.some((q) => q.dept === dept && q.num === num)) { $('cwarn').textContent = dept + ' ' + num + ' already exists on this cue sheet.'; return; }
       // Insert after the last cue of that scene, so the list stays in show order.
       let at = -1; S.cues.forEach((q, i) => { if (q.scene === sc) at = i; });
-      if (at < 0) { const order = S.scenes.map((s) => s.id); at = S.cues.findIndex((q) => order.indexOf(q.scene) > order.indexOf(sc)) - 1; if (at < -1) at = S.cues.length - 1; }
+      if (at < 0) { const order = S.scenes.map((s) => s.id); const nxt = S.cues.findIndex((q) => order.indexOf(q.scene) > order.indexOf(sc)); at = nxt < 0 ? S.cues.length - 1 : nxt - 1; }
       S.cues.splice(at + 1, 0, { id: 'q' + Date.now(), dept, num, what, scene: sc });
       say('Added ' + dept + ' ' + num + '.'); render(); return;
     }
